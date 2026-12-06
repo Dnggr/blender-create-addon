@@ -1,0 +1,419 @@
+{
+  "title": "Character 2: Shorts and torso",
+  "summary": "Shorts from a mirrored cube with holes for the legs, closed with Bridge Edge Loops, then a torso built by extruding up from the waist, with a collar.",
+  "estimated_minutes": 25,
+  "start": "after:07_character_setup.json",
+  "references": true,
+  "phases": [
+    {
+      "title": "The shorts",
+      "goal": "A mirrored box with a gap between the legs.",
+      "steps": [
+        {
+          "title": "Add the shorts",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cube. Then press F2, type Shorts and press Enter, so you can find it again. Tab, S to shrink it, Numpad 1, Alt+Z, and G Z it up to the hips.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cube",
+          "shortcuts": [
+            "Shift+A",
+            "F2",
+            "Tab",
+            "S",
+            "G",
+            "Z"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Shorts"
+          }
+        },
+        {
+          "title": "Cut down the middle",
+          "instruction": "In Edit Mode press Ctrl+R over the top front edge so the yellow line runs down the middle. Click, then right-click so it stays exactly centred.",
+          "why": "This is the line the halves mirror across.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R",
+            "Right Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Shorts",
+            "text": "Ctrl+R",
+            "at": [
+              0,
+              -0.115,
+              0.82
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Delete the left half",
+          "instruction": "Press 3 for face select. With X-ray on, box-select every face left of the middle, press X and choose Faces.",
+          "why": "You only model one side. The other side will be generated for you.",
+          "tool": "Delete Faces",
+          "shortcuts": [
+            "3",
+            "Left Click drag",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Delete > Vertices (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_delete"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Add a Mirror modifier",
+          "instruction": "In the Properties editor open the Modifiers tab (blue wrench), click Add Modifier and choose Generate > Mirror. Keep Axis on X and turn on Clipping. Press Alt+Z to turn X-ray off.",
+          "why": "The Mirror modifier shows the missing half as a live copy of the one you edit. Clipping keeps the middle vertices on the mirror line, so the halves never come apart.",
+          "tool": "Mirror modifier",
+          "shortcuts": [
+            "Alt+Z"
+          ],
+          "mode": "EDIT",
+          "tip": "Forget Clipping and the halves can drift apart when you move things near the middle.",
+          "where": "Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Mirror",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "check": {
+            "modifier": "MIRROR"
+          }
+        },
+        {
+          "title": "Line it up",
+          "instruction": "Press 1 for vertex select. Box-select the outer vertices and G X them onto the side of the shorts; the bottom row G Z onto the hem.",
+          "why": "With the mirror on, every move on the right shows on the left too.",
+          "tool": "Move",
+          "shortcuts": [
+            "1",
+            "G",
+            "X",
+            "G",
+            "Z"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Shorts",
+            "text": "Match the blue shorts",
+            "at": [
+              0.2,
+              -0.115,
+              0.6
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Cut for the leg holes",
+          "instruction": "Alt+A to deselect. Ctrl+R across the shorts and slide it up to the crotch. Ctrl+R again down the front, and slide it close to the middle line.",
+          "why": "These two cuts box in the small area between the legs, so you can delete only that.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Alt+A",
+            "Ctrl+R"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Shorts",
+            "text": "Two cuts",
+            "at": [
+              0.035,
+              -0.115,
+              0.66
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Open the gap",
+          "instruction": "Press 3. Click the small face between the legs at the front, Shift-click the one at the back and the one underneath, then X > Faces.",
+          "why": "Now each leg has its own hole.",
+          "tool": "Delete Faces",
+          "shortcuts": [
+            "3",
+            "Shift+Left Click",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Delete > Vertices (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_delete"
+          },
+          "point_at": {
+            "object": "Shorts",
+            "text": "Delete between the legs",
+            "at": [
+              0.02,
+              -0.115,
+              0.6
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Close the sides of the gap",
+          "instruction": "Press 2 for edge select. Click the front edge of the hole on the inside of the leg, Shift-click the matching back edge, then Ctrl+E > Bridge Edge Loops. Do the same with the top edges of the hole.",
+          "why": "Bridge joins two open edges with new faces. The shorts are closed again, with a gap shaped like legs.",
+          "tool": "Bridge Edge Loops",
+          "shortcuts": [
+            "2",
+            "Shift+Left Click",
+            "Ctrl+E"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Bridge Edge Loops (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Shorts",
+            "text": "Ctrl+E > Bridge",
+            "at": [
+              0.035,
+              0.0,
+              0.62
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "EDGE"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The torso",
+      "goal": "A cube extruded up from the waist to the shoulders, mirrored, with a collar.",
+      "steps": [
+        {
+          "title": "Add the torso",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cube. Then press F2, type Torso and press Enter, so you can find it again. Tab, S, and G Z it to the waist, just above the shorts' top.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cube",
+          "shortcuts": [
+            "Shift+A",
+            "F2",
+            "Tab",
+            "S",
+            "G",
+            "Z"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Torso"
+          }
+        },
+        {
+          "title": "Extrude the chest",
+          "instruction": "Press 3, click the top face, press E and move up to the chest, then S to widen it like the drawing.",
+          "why": "Extrude grows new faces out of the old ones. That is how the torso climbs up.",
+          "tool": "Extrude",
+          "shortcuts": [
+            "3",
+            "E",
+            "S"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Torso",
+            "text": "E up",
+            "at": [
+              0,
+              0,
+              0.93
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Extrude the shoulders",
+          "instruction": "E again up to the shoulders, then S to narrow them in.",
+          "why": "Three rings, waist, chest and shoulders, are all this torso needs.",
+          "tool": "Extrude",
+          "shortcuts": [
+            "E",
+            "S"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Torso",
+            "text": "E, S",
+            "at": [
+              0,
+              0,
+              1.2
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Fix the side view",
+          "instruction": "Numpad 3. Press 1 and box-select each ring's front vertices, G Y onto the chest in the drawing; then the back.",
+          "why": "From the side the chest sticks out more than the back. A few moves give it that shape.",
+          "tool": "Move",
+          "shortcuts": [
+            "Numpad 3",
+            "1",
+            "G",
+            "Y"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Torso",
+            "text": "G Y",
+            "at": [
+              0,
+              -0.12,
+              1.08
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Cut, delete half, mirror",
+          "instruction": "Same as before: Ctrl+R across the middle of the torso and right-click to keep it centred. Press 3, box-select every face left of the middle (X-ray on), X > Faces. Then Modifiers tab > Add Modifier > Generate > Mirror, with Clipping on.",
+          "why": "Model one half, get the other free. Each mirrored part is perfectly symmetrical.",
+          "tool": "Loop Cut, Delete, Mirror",
+          "shortcuts": [
+            "Ctrl+R",
+            "Right Click",
+            "3",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar; Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Mirror",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Open the neck and the bottom",
+          "instruction": "Ctrl+R down the front near the middle to make a narrow strip. Press 3, click the top face of that strip and the bottom face of the torso, X > Faces.",
+          "why": "The neck goes through the top hole. The bottom is hidden in the shorts, so it can go.",
+          "tool": "Delete Faces",
+          "shortcuts": [
+            "Ctrl+R",
+            "3",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Delete > Vertices (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_delete"
+          },
+          "point_at": {
+            "object": "Torso",
+            "text": "Delete the top middle",
+            "at": [
+              0.03,
+              0,
+              1.2
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Extrude a collar",
+          "instruction": "Press 2, Alt-click the edge around the neck hole to select it all, E Z up a little. Press 1, click the front middle vertex of the collar and G Z it down into a V.",
+          "why": "A short collar hides where the neck meets the body. Alt-click selects a whole loop of edges at once.",
+          "tool": "Extrude",
+          "shortcuts": [
+            "2",
+            "Alt+Left Click",
+            "E",
+            "Z",
+            "1",
+            "G",
+            "Z"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Torso",
+            "text": "Collar",
+            "at": [
+              0.03,
+              -0.08,
+              1.23
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    }
+  ]
+}

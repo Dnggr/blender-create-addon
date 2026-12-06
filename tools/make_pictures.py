@@ -24,9 +24,12 @@ from mathutils import Euler, Vector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from mesh_tutor import checks, lessons, pictures  # noqa: E402
-from mesh_tutor.ops import make_practice_scene  # noqa: E402
+from mesh_tutor.ops import checkpoint_path, make_practice_scene  # noqa: E402
+
+import kit_recipes  # noqa: E402
 
 SIZE = 384
 ZOOM_OUT = 1.35  # room around the model, so it fits the square crop
@@ -42,6 +45,11 @@ class Helper:
         self.zoom = 1.0
         self.pan = None
         self.frame = True  # fit everything in view after the step
+        self.step = None  # the lesson step being done, set by run()
+
+    def at(self):
+        """Where this step's label points: the spot on the mesh the learner works on."""
+        return self.step["point_at"]["at"]
 
     # --- context -----------------------------------------------------------------
 
@@ -156,6 +164,31 @@ class Helper:
         _, bm = self._bm()
         bm.edges.index_update()
         return next(e.index for e in bm.edges if pred(e))
+
+    def nearest(self, at):
+        """The vertex closest to a point, in the object's own coordinates."""
+        _, bm = self._bm()
+        # Mostly by height and sideways position, as the learner sees the face from the
+        # front; depth only breaks ties, so a point need not be exactly on the surface.
+        x, y, z = at
+        vert = min(bm.verts, key=lambda v: math.hypot(v.co.x - x, v.co.z - z) + 0.1 * abs(v.co.y - y))
+        return vert.index, vert.co.copy()
+
+    def proportional(self, op, value, radius):
+        """Move ("MOVE") or scale ("SCALE") the selection with proportional editing on."""
+        func = bpy.ops.transform.translate if op == "MOVE" else bpy.ops.transform.resize
+        self.op(
+            func, value=value, use_proportional_edit=True,
+            proportional_edit_falloff="SMOOTH", proportional_size=radius,
+        )
+
+    def nudge(self, at, value, radius):
+        """Select the vertex nearest `at` and move it with proportional editing on."""
+        index, co = self.nearest(at)
+        where = tuple(round(c, 2) for c in co)
+        self.select_verts(lambda v: v.index == index)
+        print("NUDGE at", where)
+        self.proportional("MOVE", value, radius)
 
     def extrude(self, value):
         self.op(bpy.ops.mesh.extrude_region_move, TRANSFORM_OT_translate={"value": value})
@@ -438,221 +471,6 @@ def sword(h):
 EPS = 1e-3
 
 
-def along(axis):
-    """Edge test: the edge runs along this axis (0, 1 or 2)."""
-    def test(e):
-        a, b = e.verts[0].co, e.verts[1].co
-        return all(abs(a[i] - b[i]) < EPS for i in range(3) if i != axis) and abs(a[axis] - b[axis]) > EPS
-    return test
-
-
-def center(f):
-    return f.calc_center_median()
-
-
-def mirror_setup(h, body, top_z, front_y):
-    """Steps shared by the mirrored lessons: cut down the middle, delete half, Mirror."""
-    h.mode("EDIT")
-    h.loop_cut(h.edge_index(lambda e: along(0)(e) and all(v.co.z > top_z - EPS and v.co.y < front_y + EPS for v in e.verts)))
-    yield
-    h.select_verts(lambda v: v.co.x < -EPS)
-    h.op(bpy.ops.mesh.delete, type="VERT")
-    h.select_mode("VERTEX")
-    yield
-    mirror = body.modifiers.new("Mirror", "MIRROR")
-    mirror.use_clip = True
-    yield
-
-
-def slide_loop(h, x_from, x_to):
-    """Move the loop just cut at x_from to x_to, as sliding it would."""
-    h.select_verts(lambda v: abs(v.co.x - x_from) < EPS)
-    h.move((x_to - x_from, 0, 0))
-
-
-def low_poly_character(h):
-    body = h.select(h.first("Cube"))  # 1 torso
-    h.scale((0.5, 1, 1))
-    h.scale((1, 0.3, 1))
-    h.scale((1, 1, 0.6))
-    yield
-    h.op(bpy.ops.object.transform_apply, location=False, rotation=False, scale=True)  # 2
-    yield
-    yield from mirror_setup(h, body, top_z=0.6, front_y=-0.3)  # 3-5
-    bottom_front = lambda e: along(0)(e) and all(v.co.z < -0.6 + EPS and v.co.y < -0.3 + EPS for v in e.verts)
-    h.loop_cut(h.edge_index(bottom_front))  # 6 leg line, slid toward the middle
-    slide_loop(h, 0.25, 0.15)
-    yield
-    h.select_faces(lambda f: f.normal.z < -0.9 and center(f).x > 0.15)  # 7 leg
-    h.extrude((0, 0, -0.9))
-    yield
-    h.extrude((0, 0, -0.15))  # 8 ankle and foot
-    h.select_faces(lambda f: f.normal.y < -0.9 and center(f).z < -1.55)
-    h.extrude((0, -0.25, 0))
-    yield
-    side_edge = lambda e: along(2)(e) and all(v.co.x > 0.5 - EPS and v.co.y < -0.3 + EPS and v.co.z > -0.6 - EPS for v in e.verts)
-    h.loop_cut(h.edge_index(side_edge))  # 9 shoulder line
-    h.select_verts(lambda v: abs(v.co.z) < EPS)
-    h.move((0, 0, 0.25))
-    yield
-    h.select_faces(lambda f: f.normal.x > 0.9 and center(f).z > 0.3)  # 10 arm
-    h.extrude((0.8, 0, 0))
-    yield
-    h.scale(0.7)  # 11 wrist
-    yield
-    h.select_faces(lambda f: f.normal.z > 0.9 and center(f).x < 0.15 and center(f).z > 0.55)  # 12 neck
-    h.extrude((0, 0, 0.1))
-    h.scale(0.6)
-    yield
-    h.extrude((0, 0, 0.05))  # 13 head
-    h.scale(2)
-    h.extrude((0, 0, 0.4))
-    yield
-    h.mode("OBJECT")  # 14
-    yield
-
-
-def hand(h):
-    palm = h.select(h.first("Cube"))  # 1 palm
-    h.scale(0.5)
-    h.scale((1, 0.3, 1))
-    yield
-    h.op(bpy.ops.object.transform_apply, location=False, rotation=False, scale=True)  # 2
-    yield
-    h.mode("EDIT")  # 3 four columns
-    h.loop_cut(h.edge_index(lambda e: along(0)(e) and all(v.co.z > 0.5 - EPS and v.co.y < -0.15 + EPS for v in e.verts)), cuts=3)
-    yield
-    h.select_faces(lambda f: f.normal.z > 0.9)  # 4 the four top faces
-    yield
-    h.op(bpy.ops.mesh.inset, thickness=0.03, use_individual=True)  # 5 separate them
-    yield
-    h.scene.tool_settings.transform_pivot_point = "INDIVIDUAL_ORIGINS"  # 6
-    yield
-    h.extrude((0, 0, 0.45))  # 7-9 three segments
-    h.scale(0.9)
-    yield
-    h.extrude((0, 0, 0.35))
-    h.scale(0.85)
-    yield
-    h.extrude((0, 0, 0.25))
-    h.scale(0.8)
-    yield
-    h.loop_cut(h.edge_index(lambda e: along(2)(e) and all(v.co.x < -0.5 + EPS and v.co.y < -0.15 + EPS and v.co.z < 0.5 + EPS for v in e.verts)))  # 10
-    yield
-    h.select_faces(lambda f: f.normal.x < -0.9 and center(f).z < 0 and center(f).x < -0.49)  # 11 thumb
-    h.extrude((-0.3, 0, 0))
-    h.extrude((-0.3, 0, 0))
-    h.scale(0.8)
-    yield
-    h.select_faces(lambda f: f.normal.z < -0.9 and center(f).z < -0.49)  # 12 wrist
-    h.extrude((0, 0, -0.4))
-    yield
-    h.scene.tool_settings.transform_pivot_point = "MEDIAN_POINT"
-    h.mode("OBJECT")  # 13 smooth
-    h.op(bpy.ops.object.subdivision_set, level=2, relative=False)
-    h.op(bpy.ops.object.shade_smooth)
-    yield
-    h.angle = (70, 0, 20)  # 14 look at it
-    yield
-
-
-def stylized_head(h):
-    head = h.select(h.first("Cube"))  # 1 more geometry
-    h.mode("EDIT")
-    h.op(bpy.ops.mesh.select_all, action="SELECT")
-    h.op(bpy.ops.mesh.subdivide, number_cuts=3)
-    yield
-    h.select_verts(lambda v: v.co.x < -EPS)  # 2 delete half
-    h.op(bpy.ops.mesh.delete, type="VERT")
-    yield
-    mirror = head.modifiers.new("Mirror", "MIRROR")  # 3
-    mirror.use_clip = True
-    yield
-    h.mode("OBJECT")  # 4 round it off
-    h.op(bpy.ops.object.subdivision_set, level=2, relative=False)
-    h.op(bpy.ops.object.shade_smooth)
-    h.mode("EDIT")
-    yield
-    h.op(bpy.ops.mesh.select_all, action="SELECT")  # 5 taller
-    h.scale((1, 1, 1.25))
-    yield
-    h.select_verts(lambda v: v.co.z < -1.25 + EPS)  # 6 narrow the chin
-    h.scale((0.7, 0.7, 1))
-    yield
-    front_face = lambda x0, z0: (lambda f: f.normal.y < -0.9 and x0 < center(f).x < x0 + 0.5 and z0 < center(f).z < z0 + 0.625)
-    h.select_faces(front_face(0.5, 0))  # 7 eye
-    h.op(bpy.ops.mesh.inset, thickness=0.08)
-    yield
-    h.extrude((0, 0.1, 0))  # 8 socket in
-    yield
-    h.select_faces(front_face(0, -0.625))  # 9 nose
-    h.extrude((0, -0.25, 0))
-    h.scale(0.6)
-    yield
-    h.select_faces(lambda f: f.normal.x > 0.9 and 0 < center(f).y < 0.5 and -0.625 < center(f).z < 0)  # 10 ear
-    h.op(bpy.ops.mesh.inset, thickness=0.05)
-    h.extrude((0.15, 0, 0))
-    yield
-    h.select_faces(lambda f: f.normal.z < -0.9 and center(f).x < 0.4 and -0.5 < center(f).y < 0.5 and center(f).z < -1.2)  # 11 neck
-    h.extrude((0, 0, -0.6))
-    yield
-    h.mode("OBJECT")  # 12
-    h.angle = (75, 0, 30)
-    yield
-
-
-def human_base_mesh(h):
-    body = h.select(h.first("Cube"))  # 1 torso
-    h.scale(0.4)
-    h.scale((1, 0.55, 1))
-    h.scale((1, 1, 1.4))
-    yield
-    h.op(bpy.ops.object.transform_apply, location=False, rotation=False, scale=True)  # 2
-    yield
-    yield from mirror_setup(h, body, top_z=0.56, front_y=-0.22)  # 3-5
-    h.loop_cut(h.edge_index(lambda e: along(2)(e) and all(v.co.x > 0.4 - EPS and v.co.y < -0.22 + EPS for v in e.verts)), cuts=2)  # 6
-    yield
-    h.loop_cut(h.edge_index(lambda e: along(0)(e) and all(v.co.z < -0.56 + EPS and v.co.y < -0.22 + EPS for v in e.verts)))  # 7 leg line
-    slide_loop(h, 0.2, 0.1)
-    yield
-    h.select_faces(lambda f: f.normal.z < -0.9 and center(f).x > 0.1)  # 8 thigh
-    h.extrude((0, 0, -0.8))
-    h.scale(0.85)
-    yield
-    h.extrude((0, 0, -0.8))  # 9 shin
-    h.scale(0.85)
-    yield
-    h.extrude((0, 0, -0.1))  # 10 foot
-    lowest = min(center(f).z for f in h._bm()[1].faces)
-    h.select_faces(lambda f: f.normal.y < -0.9 and center(f).z < lowest + 0.1)
-    h.extrude((0, -0.3, 0))
-    yield
-    h.select_faces(lambda f: f.normal.x > 0.9 and center(f).z > 0.25 and center(f).x > 0.39)  # 11 upper arm
-    h.extrude((0.6, 0, 0))
-    h.scale(0.85)
-    yield
-    h.extrude((0.55, 0, 0))  # 12 forearm
-    h.scale(0.8)
-    yield
-    h.extrude((0.25, 0, 0))  # 13 hand
-    h.scale((1, 0.5, 1))
-    yield
-    h.select_faces(lambda f: f.normal.z > 0.9 and center(f).x < 0.1 and center(f).z > 0.5)  # 14 neck
-    h.extrude((0, 0, 0.12))
-    h.scale(0.8)
-    yield
-    h.extrude((0, 0, 0.06))  # 15 head
-    h.scale(1.8)
-    h.extrude((0, 0, 0.4))
-    yield
-    h.mode("OBJECT")  # 16 smooth
-    h.op(bpy.ops.object.subdivision_set, level=2, relative=False)
-    h.op(bpy.ops.object.shade_smooth)
-    yield
-    h.preset = "FRONT"  # 17 proportions
-    yield
-
-
 RECIPES = {
     "01_getting_around.json": getting_around,
     "02_edit_mode_basics.json": edit_mode_basics,
@@ -660,11 +478,8 @@ RECIPES = {
     "04_coffee_mug.json": coffee_mug,
     "05_low_poly_tree.json": low_poly_tree,
     "06_sword.json": sword,
-    "07_low_poly_character.json": low_poly_character,
-    "08_hand.json": hand,
-    "09_stylized_head.json": stylized_head,
-    "10_human_base_mesh.json": human_base_mesh,
 }
+RECIPES.update(kit_recipes.RECIPES)
 
 
 # --- screenshots ------------------------------------------------------------------------
@@ -701,6 +516,20 @@ def screenshot(h, path):
     os.remove(tmp)
 
 
+def lessons_ids_all():
+    return [item["id"] for item in lessons.course()]
+
+
+def save_checkpoint(h, lesson_id):
+    """Save the lesson's model, so the next lesson can start from it."""
+    if h.active() is not None and h.active().mode != "OBJECT":
+        h.mode("OBJECT")
+    objs = {o for o in h.scene.objects if o.type == "MESH"}
+    path = checkpoint_path(lesson_id)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.data.libraries.write(path, objs, path_remap="NONE", compress=True)
+
+
 # --- driver -----------------------------------------------------------------------------
 
 
@@ -710,7 +539,7 @@ def run(lesson_ids, failures):
         steps = [s for phase in lesson["phases"] for s in phase["steps"]]
         h = Helper()
         with bpy.context.temp_override(**h.ctx()):
-            make_practice_scene(bpy.context, lesson["title"], lesson["start"])
+            make_practice_scene(bpy.context, lesson["title"], lesson["start"], lesson["references"])
         space = h.ctx()["area"].spaces.active
         space.show_region_toolbar = False
         space.show_region_ui = False
@@ -726,6 +555,7 @@ def run(lesson_ids, failures):
 
         recipe = RECIPES[lesson_id](h)
         for number, step in enumerate(steps, 1):
+            h.step = step
             try:
                 next(recipe)
             except StopIteration:
@@ -743,6 +573,8 @@ def run(lesson_ids, failures):
         else:
             if next(recipe, "done") != "done":
                 failures.append(f"{lesson_id}: recipe has more steps than the lesson")
+            if any(l.get("start") == f"after:{lesson_id}" for l in map(lessons.load, lessons_ids_all())):
+                save_checkpoint(h, lesson_id)
 
 
 def main():
@@ -776,4 +608,5 @@ def main():
     bpy.app.timers.register(tick, first_interval=1.0, persistent=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

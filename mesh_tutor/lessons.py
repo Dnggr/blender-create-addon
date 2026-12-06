@@ -1,7 +1,9 @@
 """Loads the ready-made lessons in lessons/. No bpy imports, so it can be tested anywhere.
 
-A lesson file is JSON: title, summary, estimated_minutes, start ("cube" or "empty":
-what the practice scene starts with) and phases, each with a title, a goal and steps.
+A lesson file is JSON: title, summary, estimated_minutes, start (what the practice scene
+starts with: "cube", "empty", or "after:<lesson id>" to carry on from that lesson's
+result), references (true to show the course's reference pictures) and phases, each
+with a title, a goal and steps.
 
 A step has title, instruction, why, tool, shortcuts, mode and tip, and optionally:
   where     where the command is found in Blender's menus, as plain text
@@ -18,7 +20,7 @@ import json
 import os
 
 LESSON_DIR = os.path.join(os.path.dirname(__file__), "lessons")
-MODES = ("OBJECT", "EDIT", "SCULPT")
+MODES = ("OBJECT", "EDIT", "SCULPT", "POSE")
 
 STARTS = ("cube", "empty")
 
@@ -31,6 +33,16 @@ CHECK_KEYS = {
     "count": "with object: at least this many of them exist",
     "no_object": "no mesh object has this name",
     "modifier": "some mesh object has a modifier of this type, such as MIRROR",
+    "materials": "some mesh object has at least this many materials (colours)",
+    "rig": "an armature object with this name exists, such as metarig",
+    "references": "the reference pictures are in the scene (any value)",
+    "view_transform": "Color Management's View Transform, such as Standard",
+}
+
+# Buttons a step can show, which do the step's fiddly part for the learner.
+ACTIONS = {
+    "add_references": "Add the Reference Pictures",
+    "use_palette": "Use the Palette Texture",
 }
 _UPPERCASE_KEYS = {"mode", "select_mode", "modifier"}
 
@@ -85,7 +97,7 @@ def _clean_check(check):
         return {}
     cleaned = {}
     for key, value in check.items():
-        if key == "count":
+        if key in ("count", "materials"):
             if isinstance(value, int) and not isinstance(value, bool) and value >= 1:
                 cleaned[key] = value
         elif key in CHECK_KEYS and isinstance(value, str) and value:
@@ -93,6 +105,10 @@ def _clean_check(check):
     if "count" in cleaned and "object" not in cleaned:
         del cleaned["count"]
     return cleaned
+
+
+def _safe_id(lesson_id):
+    return bool(lesson_id) and lesson_id.endswith(".json") and not any(c in lesson_id for c in "/\\:")
 
 
 def _clean_open(value):
@@ -107,7 +123,15 @@ def _clean_open(value):
 def _clean_point(value):
     if not isinstance(value, dict) or not isinstance(value.get("object"), str):
         return {}
-    return {"object": value["object"], "text": _text(value.get("text"))}
+    cleaned = {"object": value["object"], "text": _text(value.get("text"))}
+    at = value.get("at")
+    if (
+        isinstance(at, list)
+        and len(at) == 3
+        and all(isinstance(c, (int, float)) and not isinstance(c, bool) for c in at)
+    ):
+        cleaned["at"] = [float(c) for c in at]
+    return cleaned
 
 
 def validate_lesson(lesson):
@@ -146,6 +170,7 @@ def validate_lesson(lesson):
                     "open": _clean_open(step.get("open")),
                     "point_at": _clean_point(step.get("point_at")),
                     "check": _clean_check(step.get("check")),
+                    "action": step["action"] if step.get("action") in ACTIONS else "",
                 }
             )
         if steps:
@@ -162,9 +187,14 @@ def validate_lesson(lesson):
         minutes = int(lesson.get("estimated_minutes") or 0)
     except (TypeError, ValueError):
         minutes = 0
-    start = _text(lesson.get("start")).lower()
+    start = _text(lesson.get("start"))
+    if start.lower() in STARTS:
+        start = start.lower()
+    elif not (start.startswith("after:") and _safe_id(start[6:])):
+        start = "cube"
     return {
-        "start": start if start in STARTS else "cube",
+        "start": start,
+        "references": lesson.get("references") is True,
         "title": _text(lesson.get("title")) or "Lesson",
         "summary": _text(lesson.get("summary")),
         "estimated_minutes": minutes,

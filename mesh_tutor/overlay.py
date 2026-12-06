@@ -260,15 +260,20 @@ def draw_pointer(context, step, scale):
     rv3d = context.region_data
     if obj is None or rv3d is None:
         return
-    corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
-    top = Vector(
-        (
-            sum(c.x for c in corners) / 8,
-            sum(c.y for c in corners) / 8,
-            max(c.z for c in corners),
+    at = point.get("at")
+    if at:
+        # A spot on the mesh, such as the vertex to grab: the arrow touches it.
+        target = obj.matrix_world @ Vector(at)
+    else:
+        corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+        target = Vector(
+            (
+                sum(c.x for c in corners) / 8,
+                sum(c.y for c in corners) / 8,
+                max(c.z for c in corners),
+            )
         )
-    )
-    spot = location_3d_to_region_2d(context.region, rv3d, top)
+    spot = location_3d_to_region_2d(context.region, rv3d, target)
     if spot is None:
         return
     label = point.get("text") or step.title
@@ -278,8 +283,11 @@ def draw_pointer(context, step, scale):
     h = size + 2 * pad
     tip = 12 * scale
     x = spot.x - w / 2
-    y = spot.y + 18 * scale + tip
+    y = spot.y + (2 * scale if at else 18 * scale) + tip
     rect(x, y, w, h, ACCENT)
+    if at:
+        dot = 4 * scale
+        rect(spot.x - dot, spot.y - dot, 2 * dot, 2 * dot, ACCENT)
     triangle(((spot.x - tip, y), (spot.x + tip, y), (spot.x, y - tip)), ACCENT)
     text(x + pad, y + pad, label, size, (0.08, 0.08, 0.08, 1.0))
 

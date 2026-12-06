@@ -113,6 +113,8 @@ class MESHTUTOR_PT_main(Panel):
             wrapped(box, context, step.where, icon="VIEWZOOM")
         if step.open:
             box.operator("mesh_tutor.show_where", icon="HAND")
+        if step.action:
+            box.operator(f"mesh_tutor.{step.action}", icon="IMPORT")
         if context.mode not in checks.CONTEXT_MODES[step.mode]:
             box.operator(
                 "mesh_tutor.set_mode",

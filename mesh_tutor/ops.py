@@ -1,11 +1,27 @@
 import json
+import math
+import os
 
 import bmesh
 import bpy
 from bpy.props import BoolProperty, IntProperty, StringProperty
 from bpy.types import Operator
 
-from . import lessons, overlay, props
+from . import checks, lessons, overlay, props
+
+HERE = os.path.dirname(__file__)
+CHECKPOINT_DIR = os.path.join(HERE, "checkpoints")  # each lesson's result, for lessons that carry on
+REFERENCE_DIR = os.path.join(HERE, "references")
+PALETTE_PATH = os.path.join(HERE, "palette.png")
+
+# The reference pictures are rendered by tools/make_references.py with these sizes, so the
+# character in them is life size in the scene: feet at 0, centred on the middle line.
+REFERENCE_SIZE = 1.9  # metres the picture covers, top to bottom
+REFERENCE_CENTER = 0.9  # height of the picture's centre
+REFERENCES = (
+    ("Reference Front", "front.png", (0.0, 1.0, REFERENCE_CENTER), (math.radians(90), 0.0, 0.0)),
+    ("Reference Side", "side.png", (-1.0, 0.0, REFERENCE_CENTER), (math.radians(90), 0.0, math.radians(90))),
+)
 
 # Used when the add-on is loaded without its preferences (as in the tests).
 _completed_fallback = set()
@@ -45,11 +61,30 @@ def lesson_finished(state):
     return bool(state.steps) and all(s.done for s in state.steps)
 
 
-def make_practice_scene(context, title, start):
-    """A new scene for the lesson, so the learner's other work is never in the way."""
+def checkpoint_path(lesson_id):
+    return os.path.join(CHECKPOINT_DIR, os.path.splitext(lesson_id)[0] + ".blend")
+
+
+def make_practice_scene(context, title, start, references=False):
+    """A scene for the lesson, so the learner's other work is never in the way.
+
+    A lesson that starts "after:<id>" carries on in that lesson's practice scene if the
+    learner has it, or else starts from the saved result of that lesson.
+    """
     if context.mode != "OBJECT" and context.active_object is not None:
         bpy.ops.object.mode_set(mode="OBJECT")
-    scene = bpy.data.scenes.new(f"Practice: {title}")
+    scene = None
+    if start.startswith("after:"):
+        previous = start[6:]
+        try:
+            previous_title = lessons.load(previous)["title"]
+        except lessons.LessonError:
+            previous_title = None
+        scene = bpy.data.scenes.get(f"Practice: {previous_title}") if previous_title else None
+        if scene is not None:
+            scene.name = f"Practice: {title}"
+    if scene is None:
+        scene = bpy.data.scenes.new(f"Practice: {title}")
     context.window.scene = scene
     if start == "cube":
         mesh = bpy.data.meshes.new("Cube")
@@ -62,7 +97,69 @@ def make_practice_scene(context, title, start):
         view_layer = scene.view_layers[0]
         view_layer.objects.active = obj
         obj.select_set(True, view_layer=view_layer)
+    elif start.startswith("after:") and not any(o.type == "MESH" for o in scene.objects):
+        load_checkpoint(scene, start[6:])
+    if references:
+        add_references(scene)
     return scene
+
+
+def load_checkpoint(scene, lesson_id):
+    """Bring in the objects saved at the end of a lesson."""
+    path = checkpoint_path(lesson_id)
+    if not os.path.isfile(path):
+        return
+    with bpy.data.libraries.load(path, link=False) as (data_from, data_to):
+        data_to.objects = list(data_from.objects)
+    for obj in data_to.objects:
+        if obj is not None:
+            scene.collection.objects.link(obj)
+    for image in bpy.data.images:  # the palette was saved with the path on the machine that made it
+        if os.path.basename(image.filepath) == os.path.basename(PALETTE_PATH) and image.filepath != PALETTE_PATH:
+            image.filepath = PALETTE_PATH
+            image.reload()
+
+
+def add_references(scene):
+    """The front and side reference pictures, life size behind the model, as Image > Reference makes them."""
+    for name, filename, location, rotation in REFERENCES:
+        if name in scene.objects:
+            continue
+        path = os.path.join(REFERENCE_DIR, filename)
+        if not os.path.isfile(path):
+            continue
+        empty = bpy.data.objects.new(name, None)
+        empty.empty_display_type = "IMAGE"
+        empty.data = bpy.data.images.load(path, check_existing=True)
+        empty.empty_display_size = REFERENCE_SIZE
+        empty.location = location
+        empty.rotation_euler = rotation
+        empty.use_empty_image_alpha = True
+        empty.color[3] = 0.5
+        empty.show_empty_image_perspective = False  # only in the front and side views
+        empty.hide_select = True  # so clicking the model never picks the picture
+        scene.collection.objects.link(empty)
+
+
+def palette_material():
+    """An unlit material showing the palette texture, as the video's Emission + Image Texture."""
+    mat = bpy.data.materials.get("Palette")
+    if mat is not None:
+        return mat
+    mat = bpy.data.materials.new("Palette")
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    nodes.clear()
+    output = nodes.new("ShaderNodeOutputMaterial")
+    emission = nodes.new("ShaderNodeEmission")
+    texture = nodes.new("ShaderNodeTexImage")
+    texture.image = bpy.data.images.load(PALETTE_PATH, check_existing=True)
+    texture.interpolation = "Closest"  # crisp pixels, the PS1 look
+    output.location, emission.location, texture.location = (300, 0), (100, 0), (-250, 0)
+    links.new(texture.outputs["Color"], emission.inputs["Color"])
+    links.new(emission.outputs["Emission"], output.inputs["Surface"])
+    nodes.active = texture
+    return mat
 
 
 def view3d_window_region(context):
@@ -103,10 +200,45 @@ class MESHTUTOR_OT_start_lesson(Operator):
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}
         if self.new_scene and context.window is not None:
-            scene = make_practice_scene(context, lesson["title"], lesson["start"])
+            scene = make_practice_scene(context, lesson["title"], lesson["start"], lesson["references"])
         else:
             scene = context.scene
         props.load_lesson(scene.mesh_tutor, self.lesson_id, lesson)
+        return {"FINISHED"}
+
+
+class MESHTUTOR_OT_add_references(Operator):
+    bl_idname = "mesh_tutor.add_references"
+    bl_label = "Add the Reference Pictures"
+    bl_description = "Add the course's front and side reference pictures, life size, as Image > Reference does"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        add_references(context.scene)
+        if not all(n in context.scene.objects for n in checks.REFERENCE_NAMES):
+            self.report({"ERROR"}, "The reference pictures are missing from the add-on.")
+            return {"CANCELLED"}
+        return {"FINISHED"}
+
+
+class MESHTUTOR_OT_use_palette(Operator):
+    bl_idname = "mesh_tutor.use_palette"
+    bl_label = "Use the Palette Texture"
+    bl_description = "Give the selected objects a material that shows the course's palette texture"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        meshes = [o for o in context.selected_objects if o.type == "MESH"]
+        if not meshes:
+            self.report({"ERROR"}, "Select the objects to colour first.")
+            return {"CANCELLED"}
+        if not os.path.isfile(PALETTE_PATH):
+            self.report({"ERROR"}, "The palette texture is missing from the add-on.")
+            return {"CANCELLED"}
+        mat = palette_material()
+        for obj in meshes:
+            obj.data.materials.clear()
+            obj.data.materials.append(mat)
         return {"FINISHED"}
 
 
@@ -275,6 +407,8 @@ class MESHTUTOR_OT_reset_progress(Operator):
 
 classes = (
     MESHTUTOR_OT_start_lesson,
+    MESHTUTOR_OT_add_references,
+    MESHTUTOR_OT_use_palette,
     MESHTUTOR_OT_step,
     MESHTUTOR_OT_jump,
     MESHTUTOR_OT_set_mode,

@@ -37,12 +37,15 @@ def main():
     # --- the course: every lesson loads, in order, with only known check keys ---
     course = lessons.course()
     ids = [item["id"] for item in course]
-    assert ids == sorted(ids) and len(ids) == 10, ids
+    assert ids == sorted(ids) and len(ids) == 13, ids
     assert ids[0] == "01_getting_around.json"
     for lesson_id in ids:
         with open(os.path.join(lessons.LESSON_DIR, lesson_id)) as f:
             raw = json.load(f)
-        assert raw.get("start") in lessons.STARTS, lesson_id
+        start = raw.get("start")
+        assert start in lessons.STARTS or start[6:] in ids[: ids.index(lesson_id)], lesson_id
+        if start.startswith("after:"):
+            assert os.path.isfile(ops.checkpoint_path(start[6:])), f"{lesson_id}: no checkpoint for {start}"
         number = 0
         for phase in raw["phases"]:
             for step in phase["steps"]:
@@ -50,6 +53,9 @@ def main():
                 where = f"{lesson_id} step {number} ({step['title']})"
                 assert set(step.get("check", {})) <= set(lessons.CHECK_KEYS), where
                 assert step["mode"] in lessons.MODES, where
+                assert step.get("action", "") in ("",) + tuple(lessons.ACTIONS), where
+                if step.get("action"):
+                    assert hasattr(bpy.ops.mesh_tutor, step["action"]), where
                 assert step.get("where"), f"{where} has no 'where'"
                 menu = step.get("open", {}).get("menu")
                 assert menu is None or hasattr(bpy.types, menu), f"{where}: no menu {menu}"
@@ -96,6 +102,9 @@ def main():
     assert checks.pointed_object(context, "Cylinder") == context.active_object
     assert checks.pointed_object(context, "Nothing") is None
     assert check(mode="OBJECT") and not check(mode="EDIT")
+    scene.view_settings.view_transform = "Standard"
+    assert check(view_transform="Standard") and not check(view_transform="AgX")
+    assert not check(references="yes") and not check(rig="metarig")
     assert not check(modifier="MIRROR")
     context.active_object.modifiers.new("Mirror", "MIRROR")
     assert check(modifier="MIRROR")
@@ -173,6 +182,17 @@ def main():
         assert len(cubes) == 1 and context.view_layer.objects.active == cubes[0]
         bpy.ops.mesh_tutor.start_lesson(lesson_id="04_coffee_mug.json")  # starts empty
         assert not context.window.scene.objects
+        # A lesson that carries on starts from the saved model, with the reference pictures.
+        bpy.ops.mesh_tutor.start_lesson(lesson_id="12_character_colour.json")
+        names = {checks.base_name(o.name) for o in context.window.scene.objects}
+        assert {"Shoe", "Leg", "Shorts", "Torso", "Arm", "Hand", "Neck", "Face", "Hair"} <= names, names
+        bpy.ops.mesh_tutor.start_lesson(lesson_id="10_character_face.json")
+        assert check(references="yes") and check(object="Neck")
+        for obj in context.window.scene.objects:
+            obj.select_set(obj.type == "MESH")
+        assert bpy.ops.mesh_tutor.use_palette() == {"FINISHED"} and check(materials=1)
+        image = bpy.data.materials["Palette"].node_tree.nodes.active.image
+        assert image.size[0] == 512, image.filepath
         context.window.scene = scene
     else:
         print("no window in this Blender, practice scenes not tested")

@@ -1,0 +1,252 @@
+{
+  "title": "Character 5: Hair",
+  "summary": "A hair cap from a cube with its bottom removed, then bangs, side locks and back spikes pulled out of its edges with Extrude and Merge.",
+  "estimated_minutes": 20,
+  "start": "after:10_character_face.json",
+  "references": true,
+  "phases": [
+    {
+      "title": "The cap",
+      "goal": "Half a box shaped over the top of the head.",
+      "steps": [
+        {
+          "title": "Add the hair",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cube. Then press F2, type Hair and press Enter, so you can find it again. Tab, S and G Z it over the head.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cube",
+          "shortcuts": [
+            "Shift+A",
+            "F2",
+            "Tab",
+            "S",
+            "G",
+            "Z"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Hair"
+          }
+        },
+        {
+          "title": "Open the bottom",
+          "instruction": "Press 3, orbit underneath, click the bottom face and X > Faces.",
+          "why": "The head goes inside the cap. Faces no one sees are wasted.",
+          "tool": "Delete Faces",
+          "shortcuts": [
+            "3",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Delete > Vertices (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_delete"
+          },
+          "point_at": {
+            "object": "Hair",
+            "text": "Delete the bottom",
+            "at": [
+              0,
+              0,
+              1.36
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Cut, delete half, mirror",
+          "instruction": "Same as before: Ctrl+R across the middle of the hair and right-click to keep it centred. Press 3, box-select every face left of the middle (X-ray on), X > Faces. Then Modifiers tab > Add Modifier > Generate > Mirror, with Clipping on.",
+          "why": "Model one half, get the other free. Each mirrored part is perfectly symmetrical.",
+          "tool": "Loop Cut, Delete, Mirror",
+          "shortcuts": [
+            "Ctrl+R",
+            "Right Click",
+            "3",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar; Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Mirror",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Cut and shape the cap",
+          "instruction": "Ctrl+R once along the top, front to back, and once across it. Press 1 and move vertices with G until the cap matches the hair in the front and side views: lower at the back, a ridge on top.",
+          "why": "Four faces on top and a few down the sides are enough to read as a head of hair.",
+          "tool": "Loop Cut, Move",
+          "shortcuts": [
+            "Ctrl+R",
+            "1",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Hair",
+            "text": "Shape the cap",
+            "at": [
+              0.1,
+              0.03,
+              1.63
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bangs and spikes",
+      "goal": "Pull points of hair out of the cap's edges.",
+      "steps": [
+        {
+          "title": "Bangs",
+          "instruction": "Press 2, click a bottom edge at the front of the cap, E and pull it down over the forehead, then M > At Center to turn the new edge into a point. Do the next front edge too.",
+          "why": "Extrude then Merge makes a triangle: one spike of hair in two keys.",
+          "tool": "Extrude, Merge",
+          "shortcuts": [
+            "2",
+            "E",
+            "M"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode); Mesh > Merge > At Center (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_merge"
+          },
+          "point_at": {
+            "object": "Hair",
+            "text": "E, M > At Center",
+            "at": [
+              0.05,
+              -0.125,
+              1.45
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Side lock",
+          "instruction": "The same with the bottom edge on the side, in front of the ear: E down to the jaw, M > At Center.",
+          "why": "Side locks frame the face.",
+          "tool": "Extrude, Merge",
+          "shortcuts": [
+            "E",
+            "M"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_merge"
+          },
+          "point_at": {
+            "object": "Hair",
+            "text": "E, M",
+            "at": [
+              0.155,
+              -0.04,
+              1.3
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Back spikes",
+          "instruction": "Orbit to the back. Same again with each bottom edge at the back: E down, M > At Center. Move the points with G to taste.",
+          "why": "Hair is a few chunks. Spikes that differ a little in length look natural.",
+          "tool": "Extrude, Merge",
+          "shortcuts": [
+            "E",
+            "M",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_merge"
+          },
+          "point_at": {
+            "object": "Hair",
+            "text": "Back spikes",
+            "at": [
+              0.08,
+              0.17,
+              1.25
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Finish the model",
+      "goal": "Mirror the parts that are still one-sided.",
+      "steps": [
+        {
+          "title": "Mirror the shoe, leg, arm and hand",
+          "instruction": "Tab for Object Mode. Click the shoe, Modifiers tab > Add Modifier > Generate > Mirror. Do the same for the leg, the arm and the hand.",
+          "why": "They were made at the world's middle, so the Mirror puts their copies exactly on the other side.",
+          "tool": "Mirror modifier",
+          "shortcuts": [
+            "Tab"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Mirror",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "point_at": {
+            "object": "Shoe",
+            "text": "Add a Mirror"
+          },
+          "check": {
+            "mode": "OBJECT"
+          }
+        },
+        {
+          "title": "Look at your character",
+          "instruction": "Alt+Z off and orbit around. The model is done.",
+          "why": "About 300 faces, every one of them placed on purpose.",
+          "tool": "Orbit",
+          "shortcuts": [
+            "Middle Mouse drag"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header), or the axis gizmo at the top right",
+          "check": {
+            "mode": "OBJECT"
+          }
+        }
+      ]
+    }
+  ]
+}

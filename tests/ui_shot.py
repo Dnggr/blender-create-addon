@@ -63,6 +63,14 @@ def tick():
             bpy.ops.mesh_tutor.show_where()
     elif n == 6:
         shot("show_me.png")
+        with override():
+            bpy.ops.mesh_tutor.start_lesson(lesson_id="07_character_setup.json")
+            bpy.ops.mesh_tutor.jump(index=2)
+            bpy.ops.mesh_tutor.add_references()
+            bpy.ops.view3d.view_axis(type="FRONT")
+            bpy.ops.view3d.view_all()
+    elif n == 7:
+        shot("character.png")
         print("UISHOT done")
         bpy.ops.wm.quit_blender()
         return None

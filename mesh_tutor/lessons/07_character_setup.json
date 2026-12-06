@@ -1,0 +1,354 @@
+{
+  "title": "Character 1: Set up, shoe and leg",
+  "summary": "Start a PS1-style low-poly character: colour settings, front and side reference pictures, then a shoe from a cube and a leg from a five-sided cylinder.",
+  "estimated_minutes": 25,
+  "start": "cube",
+  "phases": [
+    {
+      "title": "Set up the scene",
+      "goal": "Settings for flat colours, and reference pictures to model over.",
+      "steps": [
+        {
+          "title": "Colour settings",
+          "instruction": "In the Properties editor open the Render tab (camera back icon). Set Render Engine to EEVEE. Open Color Management and set View Transform to Standard.",
+          "why": "AgX, the default, is made for photo-real renders and washes colours out. Standard shows your texture's colours exactly, as a game engine does.",
+          "tool": "Color Management",
+          "shortcuts": [],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Properties editor > Render tab > Color Management > View Transform",
+          "open": {
+            "properties": "RENDER"
+          },
+          "check": {
+            "view_transform": "Standard"
+          }
+        },
+        {
+          "title": "Delete the cube",
+          "instruction": "Click the cube and press X, then Delete.",
+          "why": "A clean scene. Each part you make gets its own new object.",
+          "tool": "Delete",
+          "shortcuts": [
+            "X"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Object > Delete (3D Viewport header)",
+          "point_at": {
+            "object": "Cube",
+            "text": "X > Delete"
+          },
+          "check": {
+            "no_object": "Cube"
+          }
+        },
+        {
+          "title": "Add the reference pictures",
+          "instruction": "Click Add the Reference Pictures below. It does what you would do by hand with Shift+A > Image > Reference: the front and side drawings, turned to face the front and side views, life size, feet on the ground, at 0.5 Opacity. Press Numpad 1 and Numpad 3 to see each one.",
+          "why": "You model by lining the mesh up with a drawing. Two views, front and side, give you every point's place.",
+          "tool": "Image > Reference",
+          "shortcuts": [
+            "Numpad 1",
+            "Numpad 3"
+          ],
+          "mode": "OBJECT",
+          "tip": "Reference pictures only show in the straight front and side views, so they never get in the way when you orbit.",
+          "where": "Add > Image > Reference (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_image_add"
+          },
+          "check": {
+            "references": "yes"
+          },
+          "action": "add_references"
+        },
+        {
+          "title": "Save, and keep saving",
+          "instruction": "Press Ctrl+S, pick a folder and name the file low_poly_character. From now on press Ctrl+S often.",
+          "why": "Blender can crash and undo has a limit. File > Save Incremental (Ctrl+Alt+S) also keeps numbered copies you can go back to.",
+          "tool": "Save",
+          "shortcuts": [
+            "Ctrl+S"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "File > Save (top menu)"
+        }
+      ]
+    },
+    {
+      "title": "The shoe",
+      "goal": "A cube, lined up with the shoe in both views, with two loop cuts for the sole and toe.",
+      "steps": [
+        {
+          "title": "Add the shoe",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cube. Then press F2, type Shoe and press Enter, so you can find it again. ",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cube",
+          "shortcuts": [
+            "Shift+A",
+            "F2"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Shoe"
+          }
+        },
+        {
+          "title": "Scale it down and see through",
+          "instruction": "Press Tab for Edit Mode, S, type 0.1 and press Enter. Press Numpad 1 for the front view and Alt+Z for X-ray, so you see the drawing through the cube.",
+          "why": "Edit Mode keeps the object's origin in the middle of the world, which the Mirror modifier will use later.",
+          "tool": "Scale",
+          "shortcuts": [
+            "Tab",
+            "S",
+            "0.1",
+            "Numpad 1",
+            "Alt+Z"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Scale (3D Viewport header, in Edit Mode); Toggle X-Ray: the button with two overlapping squares, top right of the viewport",
+          "point_at": {
+            "object": "Shoe",
+            "text": "Tab, S 0.1"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Line it up from the front",
+          "instruction": "Press 1 for vertex select. Box-select the right-hand column of vertices and press G X to slide it onto the shoe's outer edge; do the left column too. Box-select the top row, G Z, onto the top of the shoe; the bottom row goes onto the ground.",
+          "why": "Box select catches the vertices hidden behind as well. Locking to an axis (G then X) keeps the other directions exactly where they were.",
+          "tool": "Move",
+          "shortcuts": [
+            "1",
+            "Left Click drag",
+            "G",
+            "X",
+            "G",
+            "Z"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Shoe",
+            "text": "Match the red shoe",
+            "at": [
+              0.135,
+              -0.1,
+              0.15
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Line it up from the side",
+          "instruction": "Press Numpad 3 for the side view. Box-select the front column, G Y, to the toe; the back column to the heel.",
+          "why": "The front view gave you width and height. The side view gives you length.",
+          "tool": "Move",
+          "shortcuts": [
+            "Numpad 3",
+            "G",
+            "Y"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode); View > Viewpoint (3D Viewport header), or the axis gizmo at the top right",
+          "point_at": {
+            "object": "Shoe",
+            "text": "Toe and heel",
+            "at": [
+              0.135,
+              -0.17,
+              0.15
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Cut the sole",
+          "instruction": "Press Ctrl+R and hover over a side edge that runs up and down, until a yellow loop goes around the shoe. Click, then drag it down to the sole line and click.",
+          "why": "A loop cut adds a ring of edges, so you have vertices where the shape needs to change.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R",
+            "Left Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Shoe",
+            "text": "Ctrl+R",
+            "at": [
+              0.195,
+              -0.17,
+              0.07
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Shape the toe",
+          "instruction": "Ctrl+R again, this time across the shoe's length, and slide it to where the toe starts. Box-select the top vertices at the very front and G Z them down so the toe slopes, like the side drawing. Alt+Z to turn X-ray off.",
+          "why": "Two cuts and a few moves are enough. In this style a shoe is a dozen faces.",
+          "tool": "Loop Cut, Move",
+          "shortcuts": [
+            "Ctrl+R",
+            "G",
+            "Z",
+            "Alt+Z"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "point_at": {
+            "object": "Shoe",
+            "text": "Slope the toe",
+            "at": [
+              0.135,
+              -0.17,
+              0.085
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The leg",
+      "goal": "A five-sided cylinder with no caps, from ankle to the shorts, bent at the knee.",
+      "steps": [
+        {
+          "title": "Add the leg",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cylinder. Then press F2, type Leg and press Enter, so you can find it again. In the Adjust Last Operation panel (bottom left) set Vertices to 5 and Cap Fill Type to Nothing.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cylinder",
+          "shortcuts": [
+            "Shift+A",
+            "F2"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Leg"
+          }
+        },
+        {
+          "title": "Fit it in the front view",
+          "instruction": "Tab, Numpad 1, Alt+Z. Press 1 for vertex select, box-select the bottom ring and G Z it to the ankle, then S X to make it as wide as the ankle. Do the same with the top ring, up a little inside the shorts.",
+          "why": "Top inside the shorts means no gap ever shows between the parts.",
+          "tool": "Move, Scale",
+          "shortcuts": [
+            "Tab",
+            "Numpad 1",
+            "Alt+Z",
+            "G",
+            "Z",
+            "S",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Leg",
+            "text": "Ankle to thigh",
+            "at": [
+              0.135,
+              -0.05,
+              0.62
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Fit it in the side view",
+          "instruction": "Numpad 3. Box-select each ring and S Y to match the leg's depth in the side drawing, G Y to line it up.",
+          "why": "S Y scales only front to back, so the width you set stays.",
+          "tool": "Scale",
+          "shortcuts": [
+            "Numpad 3",
+            "S",
+            "Y",
+            "G",
+            "Y"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Scale (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Leg",
+            "text": "S Y",
+            "at": [
+              0.135,
+              -0.05,
+              0.4
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Add a knee",
+          "instruction": "Ctrl+R across the leg, slide to the knee and click. Box-select the front vertices of the new ring and G Y a little forward. Alt+Z off, Tab back to Object Mode.",
+          "why": "The knee loop gives the leg its shape, and the rig will bend the leg there later.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R",
+            "G",
+            "Y",
+            "Alt+Z",
+            "Tab"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Leg",
+            "text": "Knee",
+            "at": [
+              0.135,
+              -0.06,
+              0.34
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "title": "Character 7: Rig it",
+  "summary": "Give the character bones with Rigify: fit the Basic Human metarig, generate the rig and bind the parts with automatic weights, then pose.",
+  "estimated_minutes": 20,
+  "start": "after:12_character_colour.json",
+  "references": true,
+  "phases": [
+    {
+      "title": "Fit the skeleton",
+      "goal": "Rigify's Basic Human, lined up with the joints.",
+      "steps": [
+        {
+          "title": "Turn on Rigify",
+          "instruction": "Edit > Preferences > Add-ons, search rigify and tick it.",
+          "why": "Rigify comes with Blender. It turns a simple skeleton into a full animation rig in one click.",
+          "tool": "Rigify",
+          "shortcuts": [],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Edit > Preferences > Add-ons (top menu)"
+        },
+        {
+          "title": "Add the Basic Human",
+          "instruction": "In Object Mode, Shift+A > Armature > Basic > Basic Human.",
+          "why": "Basic Human has spine, arms, legs and head, and no face or finger bones, right for this style.",
+          "tool": "Add Metarig",
+          "shortcuts": [
+            "Shift+A"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Armature > Basic > Basic Human (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_armature_add"
+          },
+          "check": {
+            "rig": "metarig"
+          }
+        },
+        {
+          "title": "See it through the body",
+          "instruction": "In the Properties editor open the Object Data tab (green running figure), then Viewport Display, and tick In Front. Numpad 1.",
+          "why": "Bones inside the body are hidden until you show them in front.",
+          "tool": "In Front",
+          "shortcuts": [
+            "Numpad 1"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Properties editor > Object Data tab > Viewport Display > In Front",
+          "open": {
+            "properties": "DATA"
+          },
+          "check": {
+            "rig": "metarig"
+          }
+        },
+        {
+          "title": "Scale it to fit",
+          "instruction": "S until the top of the head bone reaches the top of the head. Then Ctrl+A > All Transforms.",
+          "why": "Applying the scale makes the rig's sizes real, which Rigify needs.",
+          "tool": "Scale",
+          "shortcuts": [
+            "S",
+            "Ctrl+A"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Object > Transform > Scale (3D Viewport header); Object > Apply > All Transforms",
+          "open": {
+            "menu": "VIEW3D_MT_object_apply"
+          },
+          "check": {
+            "rig": "metarig"
+          }
+        },
+        {
+          "title": "Fit the joints",
+          "instruction": "Tab. Turn on X-Axis Mirror (in the header, the butterfly icon at the top right). Click the ends of the bones and G them onto the shoulder, elbow, wrist, hip, knee and ankle. Keep a slight bend at elbows and knees.",
+          "why": "The joints bend where the bones meet. A slight bend tells the rig which way each knee and elbow folds.",
+          "tool": "Move",
+          "shortcuts": [
+            "Tab",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "The X-Axis Mirror button: Options at the top right of the 3D Viewport header",
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Make it move",
+      "goal": "Generate the rig, bind the parts, pose.",
+      "steps": [
+        {
+          "title": "Generate the rig",
+          "instruction": "Tab for Object Mode. In the Object Data tab scroll to Rigify and click Generate Rig. Click the eye next to metarig in the Outliner to hide it.",
+          "why": "Rigify builds the real rig, with controls for the hands, feet and body. Keep the metarig: change it and click Re-Generate Rig at any time.",
+          "tool": "Generate Rig",
+          "shortcuts": [
+            "Tab"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Properties editor > Object Data tab > Rigify > Generate Rig",
+          "open": {
+            "properties": "DATA"
+          },
+          "check": {
+            "rig": "rig"
+          }
+        },
+        {
+          "title": "Bind the parts",
+          "instruction": "Click a part of the body, Shift-click every other part, and Shift-click the new rig last. Ctrl+P > With Automatic Weights.",
+          "why": "Automatic weights works out which bones move which vertices. The rig is selected last so it becomes the parent.",
+          "tool": "Parent",
+          "shortcuts": [
+            "Shift+Left Click",
+            "Ctrl+P"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Object > Parent > With Automatic Weights",
+          "open": {
+            "menu": "VIEW3D_MT_object_parent"
+          },
+          "check": {
+            "mode": "OBJECT"
+          }
+        },
+        {
+          "title": "Pose it",
+          "instruction": "Click the rig and press Ctrl+Tab for Pose Mode. Click a control and move it with G or turn it with R.",
+          "why": "The hands and feet follow their controls and the arms and legs bend to reach them. Your character can move.",
+          "tool": "Pose",
+          "shortcuts": [
+            "Ctrl+Tab",
+            "G",
+            "R"
+          ],
+          "mode": "POSE",
+          "tip": "",
+          "where": "The mode menu at the left of the 3D Viewport header",
+          "check": {
+            "mode": "POSE"
+          }
+        }
+      ]
+    }
+  ]
+}

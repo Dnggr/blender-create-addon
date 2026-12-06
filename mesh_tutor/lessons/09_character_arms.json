@@ -1,0 +1,227 @@
+{
+  "title": "Character 3: Arm, hand and neck",
+  "summary": "A tapered box arm, a mitten hand pinched to a point with Merge at Center, and a three-sided neck.",
+  "estimated_minutes": 15,
+  "start": "after:08_character_body.json",
+  "references": true,
+  "phases": [
+    {
+      "title": "The arm",
+      "goal": "A box angled down like the drawing, with an elbow.",
+      "steps": [
+        {
+          "title": "Add the arm",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cube. Then press F2, type Arm and press Enter, so you can find it again. Tab, S small, Numpad 1, Alt+Z. A to select all, R and turn it to the arm's angle, G onto the arm.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cube",
+          "shortcuts": [
+            "Shift+A",
+            "F2",
+            "Tab",
+            "S",
+            "R",
+            "G"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Arm"
+          }
+        },
+        {
+          "title": "Stretch it from shoulder to wrist",
+          "instruction": "Press 3. Click the end face at the hand and G it down to the wrist; the other end face to the shoulder.",
+          "why": "Moving the end faces keeps the box straight while it gets longer.",
+          "tool": "Move",
+          "shortcuts": [
+            "3",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Arm",
+            "text": "G to the wrist",
+            "at": [
+              0.43,
+              0,
+              0.8
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Add an elbow and taper",
+          "instruction": "Ctrl+R across the arm at the elbow. Press 1, box-select the wrist end and S to make it thinner. Numpad 3 and check the side too.",
+          "why": "The elbow loop lets the arm bend later. A thinner wrist reads as an arm, not a post.",
+          "tool": "Loop Cut, Scale",
+          "shortcuts": [
+            "Ctrl+R",
+            "1",
+            "S",
+            "Numpad 3"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Arm",
+            "text": "Elbow",
+            "at": [
+              0.31,
+              0.0,
+              0.98
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The hand",
+      "goal": "A mitten: a box with its end pinched into a point.",
+      "steps": [
+        {
+          "title": "Add the hand",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cube. Then press F2, type Hand and press Enter, so you can find it again. Tab, S small, R and G it onto the hand at the end of the arm.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cube",
+          "shortcuts": [
+            "Shift+A",
+            "F2",
+            "Tab",
+            "S",
+            "R",
+            "G"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Hand"
+          }
+        },
+        {
+          "title": "Extrude the fingers",
+          "instruction": "Press 3, click the end face and E to pull it out to the fingertips.",
+          "why": "The mitten's fingers are one block. That is the PS1 look.",
+          "tool": "Extrude",
+          "shortcuts": [
+            "3",
+            "E"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Hand",
+            "text": "E",
+            "at": [
+              0.5,
+              0,
+              0.66
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Pinch the tip",
+          "instruction": "Alt+Z off. Press 1, click the two front vertices at the tip and press M > At Center. Then the two back ones.",
+          "why": "Merge At Center turns two vertices into one in the middle, so the tip narrows to a rounded point.",
+          "tool": "Merge",
+          "shortcuts": [
+            "Alt+Z",
+            "1",
+            "M"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Merge > At Center (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_merge"
+          },
+          "point_at": {
+            "object": "Hand",
+            "text": "M > At Center",
+            "at": [
+              0.5,
+              -0.03,
+              0.66
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The neck",
+      "goal": "A three-sided cylinder. You do not need more in this style.",
+      "steps": [
+        {
+          "title": "Add the neck",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cylinder. Then press F2, type Neck and press Enter, so you can find it again. Set Vertices to 3 and Cap Fill Type to Nothing in the Adjust Last Operation panel. Tab, S small, G Z up between the shoulders and the head, Numpad 3 and G Y to centre it.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Cylinder",
+          "shortcuts": [
+            "Shift+A",
+            "F2",
+            "Tab",
+            "S",
+            "G",
+            "Z"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Neck"
+          }
+        },
+        {
+          "title": "Look at it all",
+          "instruction": "Tab for Object Mode, Alt+Z off, and orbit with the middle mouse button.",
+          "why": "Separate parts that overlap a little: no one sees the joins, and every part stays simple.",
+          "tool": "Orbit",
+          "shortcuts": [
+            "Tab",
+            "Middle Mouse drag"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header), or the axis gizmo at the top right",
+          "check": {
+            "mode": "OBJECT"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,9 +4,12 @@ import json
 import re
 
 # What bpy.context.mode reports for each lesson mode.
-CONTEXT_MODES = {"OBJECT": {"OBJECT"}, "EDIT": {"EDIT_MESH"}, "SCULPT": {"SCULPT"}}
+CONTEXT_MODES = {"OBJECT": {"OBJECT"}, "EDIT": {"EDIT_MESH", "EDIT_ARMATURE"}, "SCULPT": {"SCULPT"}, "POSE": {"POSE"}}
 SELECT_MODES = ("VERTEX", "EDGE", "FACE")
 _SUFFIX = re.compile(r"\.\d{3,}$")
+
+
+REFERENCE_NAMES = ("Reference Front", "Reference Side")
 
 
 def base_name(name):
@@ -56,5 +59,18 @@ def step_done(context, check_json):
         elif key == "modifier":
             meshes = [o for o in context.scene.objects if o.type == "MESH"]
             if not any(m.type == value for o in meshes for m in o.modifiers):
+                return False
+        elif key == "rig":
+            if not any(o.type == "ARMATURE" and base_name(o.name) == value for o in context.scene.objects):
+                return False
+        elif key == "references":
+            if not all(name in context.scene.objects for name in REFERENCE_NAMES):
+                return False
+        elif key == "view_transform":
+            if context.scene.view_settings.view_transform != value:
+                return False
+        elif key == "materials":
+            meshes = [o for o in context.scene.objects if o.type == "MESH"]
+            if not any(sum(1 for slot in o.material_slots if slot.material) >= value for o in meshes):
                 return False
     return True

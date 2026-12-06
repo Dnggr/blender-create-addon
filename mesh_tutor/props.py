@@ -20,6 +20,7 @@ MODE_ITEMS = [
     ("OBJECT", "Object Mode", ""),
     ("EDIT", "Edit Mode", ""),
     ("SCULPT", "Sculpt Mode", ""),
+    ("POSE", "Pose Mode", ""),
 ]
 
 
@@ -34,6 +35,7 @@ class MeshTutorStep(PropertyGroup):
     where: StringProperty()
     open: StringProperty()  # JSON, see lessons.py
     point_at: StringProperty()  # JSON, see lessons.py
+    action: StringProperty()  # a button the step offers, see lessons.ACTIONS
     check: StringProperty()  # JSON, see lessons.CHECK_KEYS
     phase_index: IntProperty()
     done: BoolProperty()
@@ -97,6 +99,7 @@ def load_lesson(state, lesson_id, lesson):
             s.open = json.dumps(step["open"]) if step["open"] else ""
             s.point_at = json.dumps(step["point_at"]) if step["point_at"] else ""
             s.check = json.dumps(step["check"]) if step["check"] else ""
+            s.action = step.get("action", "")
             s.phase_index = phase_index
 
 

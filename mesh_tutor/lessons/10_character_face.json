@@ -1,0 +1,218 @@
+{
+  "title": "Character 4: Face",
+  "summary": "A face from a plane: cut it with the Knife to match the drawing, then pull the nose forward in the side view.",
+  "estimated_minutes": 20,
+  "start": "after:09_character_arms.json",
+  "references": true,
+  "phases": [
+    {
+      "title": "A flat face",
+      "goal": "Half a plane, cut with the Knife into the face's shapes, from the front.",
+      "steps": [
+        {
+          "title": "Add the face",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Plane. Then press F2, type Face and press Enter, so you can find it again. Tab, R X 90 to stand it up, Numpad 1, Alt+Z, S and G to cover the face in the drawing.",
+          "why": "Every body part is its own object in this style. Simple separate pieces are quick to shape and easy to fix.",
+          "tool": "Add Plane",
+          "shortcuts": [
+            "Shift+A",
+            "F2",
+            "Tab",
+            "R",
+            "X",
+            "90",
+            "S",
+            "G"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Add > Mesh (3D Viewport header, in Object Mode); rename: Double-click the name in the Outliner (top right), or F2 in the viewport",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Face"
+          }
+        },
+        {
+          "title": "Cut down the middle",
+          "instruction": "Ctrl+R over the top edge, click, right-click to keep it centred.",
+          "why": "The face is mirrored like the body.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R",
+            "Right Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Face",
+            "text": "Ctrl+R",
+            "at": [
+              0,
+              -0.1,
+              1.49
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Half and mirror",
+          "instruction": "Press 3, click the left face, X > Faces. Add a Mirror modifier with Clipping on.",
+          "why": "From here on you only work on the right half.",
+          "tool": "Delete, Mirror",
+          "shortcuts": [
+            "3",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Mirror",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "check": {
+            "modifier": "MIRROR",
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Corners to the outline",
+          "instruction": "Press 1. Move the corners with G: top outer to the temple, bottom outer to the jaw, bottom middle to the chin.",
+          "why": "The outline first, then the inside.",
+          "tool": "Move",
+          "shortcuts": [
+            "1",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Face",
+            "text": "Chin, jaw, temple",
+            "at": [
+              0.1,
+              -0.1,
+              1.255
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Cut the eyes, nose and mouth",
+          "instruction": "Press K for the Knife. Click on one edge, click on another, press Enter; each cut adds an edge. Cut a line under the brows, one under the eyes to the nose tip, and one through the mouth. Then move the new vertices with G to match the drawing.",
+          "why": "The Knife cuts new edges exactly where you click. You want edges where the face changes direction: brow, eyes, nose, mouth, chin.",
+          "tool": "Knife",
+          "shortcuts": [
+            "K",
+            "Left Click",
+            "Enter",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "The Knife tool in the left toolbar, or K",
+          "point_at": {
+            "object": "Face",
+            "text": "K, click, click, Enter",
+            "at": [
+              0.0,
+              -0.1,
+              1.33
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Give it depth",
+      "goal": "Push the points forward and back in the side view.",
+      "steps": [
+        {
+          "title": "Shape it from the side",
+          "instruction": "Numpad 3. Click the nose tip vertex and G Y it forward. Move the outer vertices G Y back, so the face wraps around. Orbit to check.",
+          "why": "From the front it already matched. Now the side view does too, and the face is 3D.",
+          "tool": "Move",
+          "shortcuts": [
+            "Numpad 3",
+            "G",
+            "Y"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Mesh > Transform > Move (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Face",
+            "text": "Nose forward",
+            "at": [
+              0,
+              -0.14,
+              1.33
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Under the jaw",
+          "instruction": "Press 2, click the chin-to-jaw edge, E and G Y it back towards the neck.",
+          "why": "Seen from below, the face now closes up under the chin.",
+          "tool": "Extrude",
+          "shortcuts": [
+            "2",
+            "E",
+            "G",
+            "Y"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "point_at": {
+            "object": "Face",
+            "text": "E back",
+            "at": [
+              0.05,
+              -0.05,
+              1.235
+            ]
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "EDGE"
+          }
+        },
+        {
+          "title": "Check it",
+          "instruction": "Alt+Z off, Tab, orbit around the head. If a middle vertex left the middle line and a hole shows, G X it back until it sticks.",
+          "why": "With Clipping on, a vertex on the mirror line snaps there and stays.",
+          "tool": "Orbit",
+          "shortcuts": [
+            "Alt+Z",
+            "Tab"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header), or the axis gizmo at the top right",
+          "check": {
+            "mode": "OBJECT"
+          }
+        }
+      ]
+    }
+  ]
+}

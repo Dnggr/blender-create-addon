@@ -1,0 +1,264 @@
+{
+  "title": "Character 6: Colour with a texture",
+  "summary": "Colour the whole character with one small texture: a face drawing and colour squares, put on with Project from View.",
+  "estimated_minutes": 20,
+  "start": "after:11_character_hair.json",
+  "phases": [
+    {
+      "title": "The texture",
+      "goal": "One material that shows the palette picture, on every part.",
+      "steps": [
+        {
+          "title": "Give every part the palette",
+          "instruction": "In Object Mode press A to select every part, then click Use the Palette Texture below. Press Z and choose Material Preview. It looks a mess for now.",
+          "why": "One texture for the whole character keeps it cheap, like a PS1 game. It looks a mess because each part shows the whole picture; the next steps say which bit of the picture goes where.",
+          "tool": "Material",
+          "shortcuts": [
+            "A",
+            "Z"
+          ],
+          "mode": "OBJECT",
+          "tip": "By hand: Material tab > New, set Surface to Emission, then in the Shader Editor drag the picture in and connect its Color to the Emission's Color. Emission ignores lights, so colours stay flat.",
+          "where": "Properties editor > Material tab > New",
+          "open": {
+            "properties": "MATERIAL"
+          },
+          "check": {
+            "materials": 1
+          },
+          "action": "use_palette"
+        },
+        {
+          "title": "Open UV Editing",
+          "instruction": "Click the UV Editing tab at the top of the window. The left half is the UV Editor: the texture, and the faces you select laid flat on it.",
+          "why": "UVs say which bit of the texture each face shows. Project from View lays the faces flat exactly as you see them in the viewport.",
+          "tool": "UV Editing",
+          "shortcuts": [],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "The UV Editing tab, top of the Blender window"
+        }
+      ]
+    },
+    {
+      "title": "The face",
+      "goal": "The drawn face on the face mesh.",
+      "steps": [
+        {
+          "title": "Project the face",
+          "instruction": "Click the face, Tab, Numpad 1, A, U > Project from View. In the UV Editor press A, then G and S until the face mesh sits on the drawn face: eyes over the eyes, chin at the bottom.",
+          "why": "Projecting from the front lays the face out just as you drew it from the front.",
+          "tool": "Project from View",
+          "shortcuts": [
+            "Tab",
+            "Numpad 1",
+            "A",
+            "U",
+            "G",
+            "S"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "UV > Project from View (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_uv_map"
+          },
+          "point_at": {
+            "object": "Face",
+            "text": "Numpad 1, U",
+            "at": [
+              0.06,
+              -0.1,
+              1.39
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Flat colours",
+      "goal": "Every other part on a colour square.",
+      "steps": [
+        {
+          "title": "Skin",
+          "instruction": "Click the leg in Object Mode, Tab, A to select every face, U > Project from View. In the UV Editor (left) press A, then S 0 Enter to shrink the UVs to a dot, and G it onto the Skin square. Do the same for the hand and the neck.",
+          "why": "A face whose UVs are a dot shows one colour. Fast, and the flat PS1 look.",
+          "tool": "Project from View",
+          "shortcuts": [
+            "Tab",
+            "A",
+            "U",
+            "S",
+            "0",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "UV > Project from View (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_uv_map"
+          },
+          "point_at": {
+            "object": "Leg",
+            "text": "Skin",
+            "at": [
+              0.135,
+              -0.05,
+              0.34
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Shorts",
+          "instruction": "Click the shorts in Object Mode, Tab, A to select every face, U > Project from View. In the UV Editor (left) press A, then S 0 Enter to shrink the UVs to a dot, and G it onto the Shorts square. Then select only the back faces, U > Project from View again, and put them on Shorts shade.",
+          "why": "Colour squares next to each other: the shade one goes on faces that should look darker.",
+          "tool": "Project from View",
+          "shortcuts": [
+            "Tab",
+            "A",
+            "U",
+            "S",
+            "0",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "UV > Project from View (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_uv_map"
+          },
+          "point_at": {
+            "object": "Shorts",
+            "text": "Shorts",
+            "at": [
+              0.2,
+              -0.115,
+              0.7
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Jacket",
+          "instruction": "Click the torso in Object Mode, Tab, A to select every face, U > Project from View. In the UV Editor (left) press A, then S 0 Enter to shrink the UVs to a dot, and G it onto the Jacket square. Do the arm too, and put its underside faces on Jacket shade.",
+          "why": "Painted shading never changes with the light, so it looks the same in every game engine.",
+          "tool": "Project from View",
+          "shortcuts": [
+            "Tab",
+            "A",
+            "U",
+            "S",
+            "0",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "UV > Project from View (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_uv_map"
+          },
+          "point_at": {
+            "object": "Torso",
+            "text": "Jacket",
+            "at": [
+              0.17,
+              -0.11,
+              1.0
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Shoes",
+          "instruction": "Click the shoe in Object Mode, Tab, A to select every face, U > Project from View. In the UV Editor (left) press A, then S 0 Enter to shrink the UVs to a dot, and G it onto the Shoes square. Then the bottom ring of side faces on Sole.",
+          "why": "Two colours, shoe and sole, are enough to read as a trainer.",
+          "tool": "Project from View",
+          "shortcuts": [
+            "Tab",
+            "A",
+            "U",
+            "S",
+            "0",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "UV > Project from View (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_uv_map"
+          },
+          "point_at": {
+            "object": "Shoe",
+            "text": "Shoes",
+            "at": [
+              0.135,
+              -0.17,
+              0.1
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Hair",
+          "instruction": "Click the hair in Object Mode, Tab, A to select every face, U > Project from View. In the UV Editor (left) press A, then S 0 Enter to shrink the UVs to a dot, and G it onto the Hair square. Put the faces at the back and underneath on Hair shade.",
+          "why": "A darker shade underneath gives hair depth with no extra faces.",
+          "tool": "Project from View",
+          "shortcuts": [
+            "Tab",
+            "A",
+            "U",
+            "S",
+            "0",
+            "G"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "UV > Project from View (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_uv_map"
+          },
+          "point_at": {
+            "object": "Hair",
+            "text": "Hair",
+            "at": [
+              0.1,
+              0.03,
+              1.63
+            ]
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Look at your character",
+          "instruction": "Tab, go back to the Layout tab, and orbit in Material Preview.",
+          "why": "One 512 pixel texture colours the whole character.",
+          "tool": "Orbit",
+          "shortcuts": [
+            "Tab",
+            "Middle Mouse drag"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header), or the axis gizmo at the top right",
+          "check": {
+            "mode": "OBJECT"
+          }
+        }
+      ]
+    }
+  ]
+}
