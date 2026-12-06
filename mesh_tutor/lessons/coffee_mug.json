@@ -1,0 +1,132 @@
+{
+  "title": "Low-poly coffee mug",
+  "summary": "A ready-made lesson. You will turn a cylinder into a mug with a hollow inside and a handle.",
+  "estimated_minutes": 20,
+  "phases": [
+    {
+      "title": "Block out the body",
+      "goal": "Get a cylinder with the right proportions for a mug.",
+      "steps": [
+        {
+          "title": "Add a cylinder",
+          "instruction": "In Object Mode press Shift+A and choose Mesh > Cylinder. In the panel that appears at the bottom left, set Vertices to 16.",
+          "why": "A mug is round, so a cylinder is the closest starting shape. Fewer vertices keep the mesh easy to edit.",
+          "tool": "Add > Mesh > Cylinder",
+          "shortcuts": [
+            "Shift+A"
+          ],
+          "mode": "OBJECT",
+          "tip": "The settings panel disappears as soon as you do anything else, so set Vertices straight away."
+        },
+        {
+          "title": "Make it taller",
+          "instruction": "Press S, then Z, then type 1.2 and press Enter to stretch the cylinder upward.",
+          "why": "Typing an axis letter after a transform key limits it to that axis.",
+          "tool": "Scale",
+          "shortcuts": [
+            "S",
+            "Z",
+            "1.2",
+            "Enter"
+          ],
+          "mode": "OBJECT",
+          "tip": ""
+        }
+      ]
+    },
+    {
+      "title": "Hollow the inside",
+      "goal": "Open the top and give the mug walls with thickness.",
+      "steps": [
+        {
+          "title": "Select the top face",
+          "instruction": "Press Tab to enter Edit Mode, press 3 for face select, then click the top face of the cylinder.",
+          "why": "Edit Mode is where you change the mesh itself. Keys 1, 2 and 3 switch between vertices, edges and faces.",
+          "tool": "Select",
+          "shortcuts": [
+            "Tab",
+            "3"
+          ],
+          "mode": "EDIT",
+          "tip": ""
+        },
+        {
+          "title": "Inset the rim",
+          "instruction": "Press I and move the mouse until a thin ring appears around the edge, then click to confirm.",
+          "why": "Inset makes a smaller face inside the selected one. The ring it leaves behind becomes the rim of the mug.",
+          "tool": "Inset Faces",
+          "shortcuts": [
+            "I"
+          ],
+          "mode": "EDIT",
+          "tip": "If nothing seems to happen, your mouse is too close to the centre of the face. Start further out."
+        },
+        {
+          "title": "Push the inside down",
+          "instruction": "With the inner face still selected, press E and drag down until it is close to the bottom, then click.",
+          "why": "Extrude pulls new geometry out of a face. Extruding inward is how you hollow a shape.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E"
+          ],
+          "mode": "EDIT",
+          "tip": "Stop before the face goes through the bottom of the mug."
+        }
+      ]
+    },
+    {
+      "title": "Add the handle",
+      "goal": "Grow a handle out of the side and smooth the result.",
+      "steps": [
+        {
+          "title": "Cut loops for the handle",
+          "instruction": "Press Ctrl+R, hover over the side of the mug until a horizontal ring appears, scroll up once to make two cuts, then click and press Esc to keep them centred.",
+          "why": "Loop cuts add edges all the way round. Here they create small side faces for the handle to start from.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R"
+          ],
+          "mode": "EDIT",
+          "tip": ""
+        },
+        {
+          "title": "Extrude two stubs",
+          "instruction": "Select one side face near the top and one directly below it near the bottom (Shift+click for the second). Press E and pull them outward a little.",
+          "why": "Both ends of the handle need a starting stub before they can be joined.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "Shift+Click",
+            "E"
+          ],
+          "mode": "EDIT",
+          "tip": ""
+        },
+        {
+          "title": "Bridge the stubs",
+          "instruction": "Delete the two end faces of the stubs (X > Faces), select both open edge loops with Alt+click and Shift+Alt+click, then choose Edge > Bridge Edge Loops.",
+          "why": "Bridge connects two open loops with new faces, which closes the handle into a loop.",
+          "tool": "Bridge Edge Loops",
+          "shortcuts": [
+            "X",
+            "Alt+Click",
+            "Ctrl+E"
+          ],
+          "mode": "EDIT",
+          "tip": "Bridge only works on open loops, which is why the end faces have to go first."
+        },
+        {
+          "title": "Smooth it",
+          "instruction": "Press Tab to return to Object Mode, then press Ctrl+2 to add a Subdivision Surface modifier. Right-click the mug and choose Shade Smooth.",
+          "why": "Subdivision rounds the blocky shape without you adding the geometry by hand.",
+          "tool": "Subdivision Surface",
+          "shortcuts": [
+            "Tab",
+            "Ctrl+2"
+          ],
+          "mode": "OBJECT",
+          "tip": ""
+        }
+      ]
+    }
+  ]
+}

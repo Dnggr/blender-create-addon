@@ -1,0 +1,106 @@
+{
+  "title": "Simple wooden table",
+  "summary": "A ready-made lesson for a first model. You will make a tabletop from a cube, build one leg, mirror it into four, then soften the edges.",
+  "estimated_minutes": 15,
+  "phases": [
+    {
+      "title": "The tabletop",
+      "goal": "Turn the default cube into a flat rectangular top.",
+      "steps": [
+        {
+          "title": "Start from the cube",
+          "instruction": "Click the default cube to select it. If your scene has none, press Shift+A and choose Mesh > Cube.",
+          "why": "A tabletop is a flat box, so a cube is the right starting shape.",
+          "tool": "Select",
+          "shortcuts": ["Shift+A"],
+          "mode": "OBJECT",
+          "tip": ""
+        },
+        {
+          "title": "Flatten it",
+          "instruction": "Press S, Z, type 0.08 and press Enter. Then press S, Y, type 0.6 and press Enter to make it rectangular.",
+          "why": "Scaling on a single axis sets one proportion at a time: thickness, then depth.",
+          "tool": "Scale",
+          "shortcuts": ["S", "Z", "0.08", "Enter", "S", "Y", "0.6", "Enter"],
+          "mode": "OBJECT",
+          "tip": ""
+        },
+        {
+          "title": "Apply the scale",
+          "instruction": "Press Ctrl+A and choose Scale.",
+          "why": "The bevel later on measures real size. On an object with stretched scale, bevels come out uneven.",
+          "tool": "Apply Scale",
+          "shortcuts": ["Ctrl+A"],
+          "mode": "OBJECT",
+          "tip": ""
+        }
+      ]
+    },
+    {
+      "title": "The legs",
+      "goal": "Model one leg and let a modifier make the other three.",
+      "steps": [
+        {
+          "title": "Add one leg",
+          "instruction": "Press Shift+A and choose Mesh > Cube. Press S, 0.08, Enter, then S, Z, 9, Enter.",
+          "why": "All four legs are identical, so you only need to model one.",
+          "tool": "Add > Mesh > Cube",
+          "shortcuts": ["Shift+A", "S", "S", "Z"],
+          "mode": "OBJECT",
+          "tip": ""
+        },
+        {
+          "title": "Move it to a corner",
+          "instruction": "Press G, X, 0.85, Enter, then G, Y, 0.45, Enter, then G, Z, -0.8, Enter.",
+          "why": "Typing exact distances puts the leg just inside the corner of the top.",
+          "tool": "Move",
+          "shortcuts": ["G", "X", "G", "Y", "G", "Z"],
+          "mode": "OBJECT",
+          "tip": "Press Numpad 7 for the top view to check that the leg sits inside the corner."
+        },
+        {
+          "title": "Mirror it into four legs",
+          "instruction": "With the leg selected, open the Modifiers tab (the blue wrench) in the Properties editor, click Add Modifier and choose Generate > Mirror. Turn on both X and Y under Axis, and set Mirror Object to the tabletop (named Cube).",
+          "why": "Mirror copies the mesh across the tabletop's centre and keeps the copies in sync, so changing one leg changes all four.",
+          "tool": "Mirror modifier",
+          "shortcuts": [],
+          "mode": "OBJECT",
+          "tip": "Without a Mirror Object, the leg mirrors across its own centre and the copies land on top of each other."
+        }
+      ]
+    },
+    {
+      "title": "Finishing",
+      "goal": "Soften the edges and check the model from every side.",
+      "steps": [
+        {
+          "title": "Bevel the tabletop edges",
+          "instruction": "Click the tabletop and press Tab. Press A to select everything, press Ctrl+B and move the mouse a little. Scroll the mouse wheel to add 2 or 3 segments, then click.",
+          "why": "Real objects never have perfectly sharp edges. A small bevel catches light and makes the model look solid.",
+          "tool": "Bevel",
+          "shortcuts": ["Tab", "A", "Ctrl+B"],
+          "mode": "EDIT",
+          "tip": "Keep it small. If the bevel looks lopsided, the scale was not applied: go back to Object Mode, press Ctrl+A > Scale and try again."
+        },
+        {
+          "title": "Smooth the shading",
+          "instruction": "Press Tab to return to Object Mode. Press A to select everything, right-click and choose Shade Auto Smooth.",
+          "why": "Auto smooth shades the rounded bevels smoothly while keeping the flat faces crisp.",
+          "tool": "Shade Auto Smooth",
+          "shortcuts": ["Tab", "A", "Right Click"],
+          "mode": "OBJECT",
+          "tip": ""
+        },
+        {
+          "title": "Check every side",
+          "instruction": "Look from the front (Numpad 1), the side (Numpad 3) and the top (Numpad 7), then orbit with the middle mouse button.",
+          "why": "Proportion problems that hide from one angle show up from another.",
+          "tool": "Viewpoints",
+          "shortcuts": ["Numpad 1", "Numpad 3", "Numpad 7"],
+          "mode": "OBJECT",
+          "tip": ""
+        }
+      ]
+    }
+  ]
+}

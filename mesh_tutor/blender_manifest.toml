@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "mesh_tutor"
+version = "0.2.0"
+name = "Mesh Tutor"
+tagline = "Turn a reference picture into a step-by-step modeling lesson"
+maintainer = "Dnggr"
+type = "add-on"
+tags = ["Modeling", "Mesh"]
+
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Optional: send your picture to Claude when an API key is set"
+files = "Read the reference picture from disk"
