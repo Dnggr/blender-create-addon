@@ -1,8 +1,16 @@
 """Loads the ready-made lessons in lessons/. No bpy imports, so it can be tested anywhere.
 
-A lesson file is JSON: title, summary, estimated_minutes, and phases, each with a
-title, a goal and steps. A step has title, instruction, why, tool, shortcuts, mode,
-tip and an optional check (see CHECK_KEYS). Files are taught in filename order.
+A lesson file is JSON: title, summary, estimated_minutes, start ("cube" or "empty":
+what the practice scene starts with) and phases, each with a title, a goal and steps.
+
+A step has title, instruction, why, tool, shortcuts, mode and tip, and optionally:
+  where     where the command is found in Blender's menus, as plain text
+  open      what the Show Me button opens: {"menu": <menu class>} or
+            {"properties": <Properties editor tab, such as MODIFIER>}
+  point_at  a label drawn above an object in the viewport: {"object": <name>, "text": <label>}
+  check     what the scene looks like once the step is done (see CHECK_KEYS)
+
+Files are taught in filename order.
 """
 
 import functools
@@ -12,12 +20,16 @@ import os
 LESSON_DIR = os.path.join(os.path.dirname(__file__), "lessons")
 MODES = ("OBJECT", "EDIT", "SCULPT")
 
-# What a step's "check" may ask about the scene. checks.py evaluates them.
+STARTS = ("cube", "empty")
+
+# What a step's "check" may ask about the scene. checks.py evaluates them. Object
+# names are compared without Blender's numeric suffix, so "Cube" covers Cube.001.
 CHECK_KEYS = {
     "mode": "the mode the learner is in: OBJECT, EDIT or SCULPT",
     "select_mode": "the Edit Mode select mode: VERTEX, EDGE or FACE",
-    "object": "a mesh object with this name exists (Cylinder also matches Cylinder.001)",
-    "no_object": "no mesh object has exactly this name",
+    "object": "a mesh object with this name exists",
+    "count": "with object: at least this many of them exist",
+    "no_object": "no mesh object has this name",
     "modifier": "some mesh object has a modifier of this type, such as MIRROR",
 }
 _UPPERCASE_KEYS = {"mode", "select_mode", "modifier"}
@@ -73,9 +85,29 @@ def _clean_check(check):
         return {}
     cleaned = {}
     for key, value in check.items():
-        if key in CHECK_KEYS and isinstance(value, str) and value:
+        if key == "count":
+            if isinstance(value, int) and not isinstance(value, bool) and value >= 1:
+                cleaned[key] = value
+        elif key in CHECK_KEYS and isinstance(value, str) and value:
             cleaned[key] = value.upper() if key in _UPPERCASE_KEYS else value
+    if "count" in cleaned and "object" not in cleaned:
+        del cleaned["count"]
     return cleaned
+
+
+def _clean_open(value):
+    if not isinstance(value, dict):
+        return {}
+    for key in ("menu", "properties"):
+        if isinstance(value.get(key), str) and value[key]:
+            return {key: value[key]}
+    return {}
+
+
+def _clean_point(value):
+    if not isinstance(value, dict) or not isinstance(value.get("object"), str):
+        return {}
+    return {"object": value["object"], "text": _text(value.get("text"))}
 
 
 def validate_lesson(lesson):
@@ -110,6 +142,9 @@ def validate_lesson(lesson):
                     "shortcuts": [_text(k) for k in keys if k],
                     "mode": mode if mode in MODES else "OBJECT",
                     "tip": _text(step.get("tip")),
+                    "where": _text(step.get("where")),
+                    "open": _clean_open(step.get("open")),
+                    "point_at": _clean_point(step.get("point_at")),
                     "check": _clean_check(step.get("check")),
                 }
             )
@@ -127,7 +162,9 @@ def validate_lesson(lesson):
         minutes = int(lesson.get("estimated_minutes") or 0)
     except (TypeError, ValueError):
         minutes = 0
+    start = _text(lesson.get("start")).lower()
     return {
+        "start": start if start in STARTS else "cube",
         "title": _text(lesson.get("title")) or "Lesson",
         "summary": _text(lesson.get("summary")),
         "estimated_minutes": minutes,

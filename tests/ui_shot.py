@@ -1,8 +1,9 @@
-"""Opens Blender, shows the Mesh Tutor panel and saves screenshots to tests/_tmp.
+"""Opens Blender, drives the Mesh Tutor panel and saves screenshots to tests/_tmp.
 
 Run with:  blender --python tests/ui_shot.py   (needs the extension installed)
 """
 import os
+import time
 
 import bpy
 
@@ -17,9 +18,15 @@ def view3d():
     return win, area
 
 
+def override():
+    win, area = view3d()
+    region = next(r for r in area.regions if r.type == "WINDOW")
+    return bpy.context.temp_override(window=win, area=area, region=region)
+
+
 def shot(name):
     win, area = view3d()
-    with bpy.context.temp_override(window=win, area=area):
+    with bpy.context.temp_override(window=win):
         bpy.ops.screen.screenshot(filepath=os.path.join(OUT, name))
 
 
@@ -28,23 +35,38 @@ def tick():
     n = stage["n"]
     stage["n"] += 1
     if n == 0:
-        area.spaces.active.show_region_ui = True
+        # Loading the startup file closes the splash screen.
+        with bpy.context.temp_override(window=win):
+            bpy.ops.wm.read_homefile()
     elif n == 1:
+        area.spaces.active.show_region_ui = True
+    elif n == 2:
         region = next(r for r in area.regions if r.type == "UI")
         region.active_panel_category = "Mesh Tutor"
         area.tag_redraw()
-    elif n == 2:
-        shot("course.png")
-        with bpy.context.temp_override(window=win, area=area):
-            bpy.ops.mesh_tutor.start_lesson(lesson_id="04_coffee_mug.json")
-            bpy.ops.mesh.primitive_cylinder_add()  # does step 1, so its check should tick
-        print("UISHOT step 1 check:", bpy.context.scene.mesh_tutor.steps[0].check)
     elif n == 3:
+        shot("course.png")
+        with override():
+            bpy.ops.mesh_tutor.start_lesson(lesson_id="04_coffee_mug.json")
+            bpy.ops.mesh.primitive_cylinder_add(vertices=16)
+            bpy.ops.mesh_tutor.step(direction=1)
+    elif n == 4:
+        # Pretend S was just pressed, so its keycap lights up.
+        pkg = next(k for k in bpy.context.preferences.addons.keys() if k.endswith("mesh_tutor"))
+        overlay = __import__(pkg + ".overlay", fromlist=["overlay"])
+        overlay._pressed["S"] = time.monotonic() + 30
+        area.tag_redraw()
+        print("UISHOT scene:", win.scene.name, "watching keys:", overlay.watching)
+    elif n == 5:
         shot("lesson.png")
+        with override():
+            bpy.ops.mesh_tutor.show_where()
+    elif n == 6:
+        shot("show_me.png")
         print("UISHOT done")
         bpy.ops.wm.quit_blender()
         return None
     return 1.0
 
 
-bpy.app.timers.register(tick, first_interval=2.0)
+bpy.app.timers.register(tick, first_interval=2.0, persistent=True)

@@ -3,7 +3,7 @@ import textwrap
 import bpy
 from bpy.types import Panel
 
-from . import checks, lessons, ops, props
+from . import checks, lessons, ops, pictures, props
 
 MODE_LABELS = {item[0]: item[1] for item in props.MODE_ITEMS}
 
@@ -109,8 +109,10 @@ class MESHTUTOR_PT_main(Panel):
         keys = [k for k in step.shortcuts.split(props.SHORTCUT_SEP) if k]
         if keys:
             wrapped(box, context, "   ".join(keys), icon="EVENT_RETURN")
-        if step.tool:
-            box.label(text=step.tool, icon="TOOL_SETTINGS")
+        if step.where:
+            wrapped(box, context, step.where, icon="VIEWZOOM")
+        if step.open:
+            box.operator("mesh_tutor.show_where", icon="HAND")
         if context.mode not in checks.CONTEXT_MODES[step.mode]:
             box.operator(
                 "mesh_tutor.set_mode",
@@ -121,6 +123,14 @@ class MESHTUTOR_PT_main(Panel):
             wrapped(box.box(), context, step.tip, icon="LIGHT")
         if checks.step_done(context, step.check):
             wrapped(box, context, "Looks right. Click Done, Next when finished.", icon="CHECKBOX_HLT")
+
+        icon = pictures.icon_id(state.lesson_id, index + 1)
+        if icon:
+            header, body = layout.panel_prop(state, "show_picture")
+            header.label(text="What it should look like")
+            if body:
+                width = (context.region.width / context.preferences.system.ui_scale) - 30
+                body.template_icon(icon_value=icon, scale=max(5.0, width / 20))
 
         if step.why:
             header, body = layout.panel_prop(state, "show_why")
@@ -167,6 +177,15 @@ class MESHTUTOR_PT_main(Panel):
                     depress=(i == index),
                     emboss=(i == index),
                 ).index = i
+
+        prefs = ops.get_prefs(context)
+        if prefs is not None:
+            layout.separator()
+            layout.label(text="Help in the viewport:")
+            row = layout.row(align=True)
+            row.prop(prefs, "show_card", toggle=True)
+            row.prop(prefs, "show_keys", toggle=True)
+            row.prop(prefs, "show_pointer", toggle=True)
 
         if not ops.lesson_finished(state):
             layout.separator()

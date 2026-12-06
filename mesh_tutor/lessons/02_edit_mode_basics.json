@@ -2,6 +2,7 @@
   "title": "Edit Mode basics",
   "summary": "Learn to change the shape of a mesh itself: vertices, edges and faces, and the four tools behind most models (extrude, inset, loop cut and bevel).",
   "estimated_minutes": 15,
+  "start": "cube",
   "phases": [
     {
       "title": "Inside the mesh",
@@ -12,40 +13,91 @@
           "instruction": "Click a cube to select it and press Tab. The cube's corners and edges appear.",
           "why": "Object Mode moves whole objects. Edit Mode changes the mesh itself, which is where modeling happens.",
           "tool": "Edit Mode",
-          "shortcuts": ["Tab"],
+          "shortcuts": [
+            "Tab"
+          ],
           "mode": "EDIT",
-          "tip": "If the scene has no cube, press Shift+A and choose Mesh > Cube first.",
-          "check": {"mode": "EDIT"}
+          "tip": "",
+          "where": "The mode menu at the left of the 3D Viewport header",
+          "point_at": {
+            "object": "Cube",
+            "text": "Select me, then press Tab"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
         },
         {
           "title": "Move a vertex",
           "instruction": "Press 1 for vertex select. Click one corner, press G, move the mouse and click.",
           "why": "Vertices are the points a mesh is built from. Moving one bends every edge and face connected to it.",
           "tool": "Vertex Select",
-          "shortcuts": ["1", "G"],
+          "shortcuts": [
+            "1",
+            "G"
+          ],
           "mode": "EDIT",
           "tip": "",
-          "check": {"mode": "EDIT", "select_mode": "VERTEX"}
+          "where": "The three select-mode buttons in the header, right of the mode menu",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_select_mode"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Click one of my corners"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
         },
         {
           "title": "Move an edge",
           "instruction": "Press 2 for edge select. Click an edge, then press G, Z and move it up or down. Click to confirm.",
           "why": "Edges are the lines between vertices. Selecting an edge moves both its vertices together.",
           "tool": "Edge Select",
-          "shortcuts": ["2", "G", "Z"],
+          "shortcuts": [
+            "2",
+            "G",
+            "Z"
+          ],
           "mode": "EDIT",
           "tip": "",
-          "check": {"mode": "EDIT", "select_mode": "EDGE"}
+          "where": "The three select-mode buttons in the header, right of the mode menu",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_select_mode"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Click one of my edges"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "EDGE"
+          }
         },
         {
           "title": "Select a face",
           "instruction": "Press 3 for face select and click the top face of the cube.",
           "why": "Faces are the surfaces you see. Most modeling tools work on faces.",
           "tool": "Face Select",
-          "shortcuts": ["3"],
+          "shortcuts": [
+            "3"
+          ],
           "mode": "EDIT",
           "tip": "",
-          "check": {"mode": "EDIT", "select_mode": "FACE"}
+          "where": "The three select-mode buttons in the header, right of the mode menu",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_select_mode"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Click my top face"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
         }
       ]
     },
@@ -58,40 +110,92 @@
           "instruction": "With the top face selected, press E, move the mouse up and click.",
           "why": "Extrude pulls new geometry out of the selection. It is how shapes grow.",
           "tool": "Extrude Region",
-          "shortcuts": ["E"],
+          "shortcuts": [
+            "E"
+          ],
           "mode": "EDIT",
           "tip": "If you right-click to cancel, the new geometry is still there, sitting on top of the old. Press Ctrl+Z to remove it.",
-          "check": {"mode": "EDIT", "select_mode": "FACE"}
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "E, then move up"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
         },
         {
           "title": "Inset",
           "instruction": "With the top face still selected, press I, move the mouse to make a smaller face inside it and click.",
           "why": "Inset makes a face within a face. It is the usual start for details such as panels, rims and holes.",
           "tool": "Inset Faces",
-          "shortcuts": ["I"],
+          "shortcuts": [
+            "I"
+          ],
           "mode": "EDIT",
           "tip": "Start with the mouse away from the centre of the face, or nothing seems to happen.",
-          "check": {"mode": "EDIT", "select_mode": "FACE"}
+          "where": "Face > Inset Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Press I"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
         },
         {
           "title": "Loop cut",
           "instruction": "Press Ctrl+R and hover over a side of the mesh until a yellow ring appears. Click once, then right-click to keep the cut in the middle.",
           "why": "Loop cuts add a ring of edges around the mesh, giving you more geometry exactly where you need it.",
           "tool": "Loop Cut",
-          "shortcuts": ["Ctrl+R"],
+          "shortcuts": [
+            "Ctrl+R"
+          ],
           "mode": "EDIT",
           "tip": "Scroll the mouse wheel before the first click to make several cuts at once.",
-          "check": {"mode": "EDIT"}
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+R, hover a side"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
         },
         {
           "title": "Bevel",
           "instruction": "Press 2 for edge select, click one of the top edges and press Ctrl+B. Move the mouse a little and click.",
           "why": "Bevel rounds off sharp edges. Real objects rarely have perfectly sharp corners.",
           "tool": "Bevel",
-          "shortcuts": ["2", "Ctrl+B"],
+          "shortcuts": [
+            "2",
+            "Ctrl+B"
+          ],
           "mode": "EDIT",
           "tip": "Scroll the mouse wheel while bevelling to add segments for a rounder edge.",
-          "check": {"mode": "EDIT", "select_mode": "EDGE"}
+          "where": "Edge > Bevel Edges (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Click a top edge, Ctrl+B"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "EDGE"
+          }
         }
       ]
     },
@@ -104,10 +208,15 @@
           "instruction": "Press Tab to go back to Object Mode, then orbit around your shape.",
           "why": "Your edits stay in the mesh. You switch between the two modes all the time while modeling.",
           "tool": "Object Mode",
-          "shortcuts": ["Tab"],
+          "shortcuts": [
+            "Tab"
+          ],
           "mode": "OBJECT",
           "tip": "",
-          "check": {"mode": "OBJECT"}
+          "where": "The mode menu at the left of the 3D Viewport header",
+          "check": {
+            "mode": "OBJECT"
+          }
         }
       ]
     }

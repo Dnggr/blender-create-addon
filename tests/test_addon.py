@@ -23,7 +23,11 @@ def expect_error(func, *args):
 
 def main():
     import mesh_tutor
-    from mesh_tutor import checks, lessons, ops
+    from mesh_tutor import checks, lessons, ops, overlay, pictures
+
+    PROPERTIES_TABS = {
+        item.identifier for item in bpy.types.SpaceProperties.bl_rna.properties["context"].enum_items
+    } | {"MODIFIER", "DATA", "MATERIAL"}
 
     mesh_tutor.register()
     context = bpy.context
@@ -38,11 +42,25 @@ def main():
     for lesson_id in ids:
         with open(os.path.join(lessons.LESSON_DIR, lesson_id)) as f:
             raw = json.load(f)
+        assert raw.get("start") in lessons.STARTS, lesson_id
+        number = 0
         for phase in raw["phases"]:
             for step in phase["steps"]:
-                assert set(step.get("check", {})) <= set(lessons.CHECK_KEYS), (lesson_id, step["title"])
-                assert step["mode"] in lessons.MODES, (lesson_id, step["title"])
-        assert bpy.ops.mesh_tutor.start_lesson(lesson_id=lesson_id) == {"FINISHED"}
+                number += 1
+                where = f"{lesson_id} step {number} ({step['title']})"
+                assert set(step.get("check", {})) <= set(lessons.CHECK_KEYS), where
+                assert step["mode"] in lessons.MODES, where
+                assert step.get("where"), f"{where} has no 'where'"
+                menu = step.get("open", {}).get("menu")
+                assert menu is None or hasattr(bpy.types, menu), f"{where}: no menu {menu}"
+                tab = step.get("open", {}).get("properties")
+                assert tab is None or tab in PROPERTIES_TABS, f"{where}: no tab {tab}"
+                assert os.path.isfile(pictures.path_for(lesson_id, number)), f"{where} has no picture"
+                for combo in overlay.keycaps(step["shortcuts"]):
+                    for label, events in combo:
+                        typed = events is None
+                        assert not typed or label.replace(".", "", 1).isdigit(), f"{where}: unknown key {label!r}"
+        assert bpy.ops.mesh_tutor.start_lesson(lesson_id=lesson_id, new_scene=False) == {"FINISHED"}
         assert state.lesson_id == lesson_id and len(state.steps) >= 5, lesson_id
     try:
         bpy.ops.mesh_tutor.start_lesson(lesson_id="../ai.py")
@@ -52,7 +70,7 @@ def main():
         raise AssertionError("expected a bad lesson id to fail")
 
     # --- navigation ---
-    bpy.ops.mesh_tutor.start_lesson(lesson_id="04_coffee_mug.json")
+    bpy.ops.mesh_tutor.start_lesson(lesson_id="04_coffee_mug.json", new_scene=False)
     assert len(state.phases) == 3 and len(state.steps) == 9
     bpy.ops.mesh_tutor.step(direction=1)
     assert state.current == 1 and state.steps[0].done
@@ -71,9 +89,12 @@ def main():
     assert check(object="Cube") and not check(object="Cylinder")
     assert check(no_object="Cylinder") and not check(no_object="Cube")
     bpy.ops.mesh.primitive_cylinder_add()
-    assert check(object="Cylinder")
+    assert check(object="Cylinder") and not check(object="Cylinder", count=2)
     bpy.ops.mesh.primitive_cylinder_add()  # becomes Cylinder.001
-    assert check(object="Cylinder") and check(object="Cylinder.001")
+    assert check(object="Cylinder", count=2) and not check(no_object="Cylinder")
+    assert checks.base_name("Cylinder.001") == "Cylinder" and checks.base_name("Cube") == "Cube"
+    assert checks.pointed_object(context, "Cylinder") == context.active_object
+    assert checks.pointed_object(context, "Nothing") is None
     assert check(mode="OBJECT") and not check(mode="EDIT")
     assert not check(modifier="MIRROR")
     context.active_object.modifiers.new("Mirror", "MIRROR")
@@ -122,9 +143,39 @@ def main():
     assert steps[0]["shortcuts"] == ["Shift+A"] and steps[0]["mode"] == "EDIT"
     assert steps[0]["check"] == {"object": "Cube", "mode": "EDIT"}
     assert steps[1]["mode"] == "OBJECT" and steps[1]["check"] == {}
+    assert steps[0]["open"] == {} and steps[0]["point_at"] == {} and messy["start"] == "cube"
+    odd = lessons.validate_lesson({"start": "EMPTY", "phases": [{"steps": [{
+        "title": "t", "open": {"menu": "VIEW3D_MT_mesh_add", "extra": 1},
+        "point_at": {"object": "Cube"}, "check": {"count": 2},
+    }]}]})
+    step = odd["phases"][0]["steps"][0]
+    assert odd["start"] == "empty" and step["open"] == {"menu": "VIEW3D_MT_mesh_add"}
+    assert step["point_at"] == {"object": "Cube", "text": ""} and step["check"] == {}
+
+    # --- keycaps ---
+    caps = overlay.keycaps(["Shift+A", "Ctrl+Shift+Z", "0.12", "Numpad 1", "Middle Mouse drag", "3"])
+    assert [label for label, _ in caps[0]] == ["Shift", "A"]
+    assert caps[0][0][1] == {"LEFT_SHIFT", "RIGHT_SHIFT"} and caps[0][1][1] == {"A"}
+    assert len(caps[1]) == 3 and caps[2][0][1] is None
+    assert caps[3][0][1] == {"NUMPAD_1"} and caps[4][0][1] == {"MIDDLEMOUSE"} and caps[5][0][1] == {"THREE"}
     expect_error(lessons.validate_lesson, {"phases": [{"steps": []}]})
     expect_error(lessons.validate_lesson, "nope")
     expect_error(lessons.load, "missing.json")
+
+    # --- practice scenes: a new scene per lesson, the learner's scene untouched ---
+    if context.window is not None:
+        before = set(bpy.data.scenes)
+        bpy.ops.mesh_tutor.start_lesson(lesson_id="03_table.json")
+        practice = context.window.scene
+        assert practice not in before and practice.name.startswith("Practice: ")
+        assert practice.mesh_tutor.lesson_id == "03_table.json" and not scene.mesh_tutor.steps
+        cubes = checks.find_objects(context, "Cube")
+        assert len(cubes) == 1 and context.view_layer.objects.active == cubes[0]
+        bpy.ops.mesh_tutor.start_lesson(lesson_id="04_coffee_mug.json")  # starts empty
+        assert not context.window.scene.objects
+        context.window.scene = scene
+    else:
+        print("no window in this Blender, practice scenes not tested")
 
     mesh_tutor.unregister()
     assert not hasattr(bpy.types.Scene, "mesh_tutor")

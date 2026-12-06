@@ -2,6 +2,7 @@
   "title": "Low-poly tree",
   "summary": "You will build a tapered trunk with extrude and scale, shape a faceted canopy with proportional editing, and finish it in the flat-shaded low-poly style.",
   "estimated_minutes": 15,
+  "start": "empty",
   "phases": [
     {
       "title": "The trunk",
@@ -16,7 +17,11 @@
             "Shift+A"
           ],
           "mode": "OBJECT",
-          "tip": "Delete the default cube first (click it, press X) if it is in the way.",
+          "tip": "",
+          "where": "Add > Mesh > Cylinder (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
           "check": {
             "object": "Cylinder"
           }
@@ -34,7 +39,15 @@
             "Z"
           ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Object > Transform > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cylinder",
+            "text": "Make me tall and thin"
+          }
         },
         {
           "title": "Taper the top",
@@ -48,6 +61,14 @@
           ],
           "mode": "EDIT",
           "tip": "",
+          "where": "The three select-mode buttons in the header, right of the mode menu",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_select_mode"
+          },
+          "point_at": {
+            "object": "Cylinder",
+            "text": "Click my top face"
+          },
           "check": {
             "mode": "EDIT",
             "select_mode": "FACE"
@@ -63,7 +84,15 @@
             "S"
           ],
           "mode": "EDIT",
-          "tip": ""
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cylinder",
+            "text": "E, then move up"
+          }
         }
       ]
     },
@@ -85,6 +114,10 @@
           ],
           "mode": "OBJECT",
           "tip": "",
+          "where": "Add > Mesh > Ico Sphere (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
           "check": {
             "object": "Icosphere"
           }
@@ -102,6 +135,11 @@
           ],
           "mode": "EDIT",
           "tip": "Press O again when you finish, or every later move will drag the neighbours too.",
+          "where": "The Proportional Editing button (circle icon) in the middle of the 3D Viewport header",
+          "point_at": {
+            "object": "Icosphere",
+            "text": "O, then G on a vertex"
+          },
           "check": {
             "mode": "EDIT",
             "select_mode": "VERTEX"
@@ -119,8 +157,17 @@
           ],
           "mode": "OBJECT",
           "tip": "",
+          "where": "Object > Duplicate Objects (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_object"
+          },
+          "point_at": {
+            "object": "Icosphere",
+            "text": "Shift+D to copy me"
+          },
           "check": {
-            "object": "Icosphere.001"
+            "object": "Icosphere",
+            "count": 2
           }
         }
       ]
@@ -139,7 +186,11 @@
             "Right Click"
           ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Right-click in the viewport > Shade Flat, or Object > Shade Flat",
+          "open": {
+            "menu": "VIEW3D_MT_object_context_menu"
+          }
         },
         {
           "title": "Check the outline",
@@ -152,7 +203,11 @@
             "G"
           ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_view_viewpoint"
+          }
         }
       ]
     }

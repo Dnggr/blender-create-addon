@@ -1,11 +1,22 @@
+import json
+
+import bmesh
 import bpy
-from bpy.props import IntProperty, StringProperty
+from bpy.props import BoolProperty, IntProperty, StringProperty
 from bpy.types import Operator
 
-from . import lessons, props
+from . import lessons, overlay, props
 
 # Used when the add-on is loaded without its preferences (as in the tests).
 _completed_fallback = set()
+
+# Events too frequent or meaningless to show as key presses.
+IGNORED_EVENTS = {
+    "MOUSEMOVE", "INBETWEEN_MOUSEMOVE", "TRACKPADPAN", "TRACKPADZOOM", "MOUSEROTATE",
+    "TIMER", "TIMER0", "TIMER1", "TIMER2", "TIMER_JOBS", "TIMER_AUTOSAVE",
+    "TIMER_REPORT", "TIMERREGION", "WINDOW_DEACTIVATE", "ACTIONZONE_AREA",
+    "ACTIONZONE_REGION", "ACTIONZONE_FULLSCREEN", "NONE",
+}
 
 
 def get_prefs(context):
@@ -34,18 +45,55 @@ def lesson_finished(state):
     return bool(state.steps) and all(s.done for s in state.steps)
 
 
+def make_practice_scene(context, title, start):
+    """A new scene for the lesson, so the learner's other work is never in the way."""
+    if context.mode != "OBJECT" and context.active_object is not None:
+        bpy.ops.object.mode_set(mode="OBJECT")
+    scene = bpy.data.scenes.new(f"Practice: {title}")
+    context.window.scene = scene
+    if start == "cube":
+        mesh = bpy.data.meshes.new("Cube")
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=2.0)
+        bm.to_mesh(mesh)
+        bm.free()
+        obj = bpy.data.objects.new("Cube", mesh)
+        scene.collection.objects.link(obj)
+        view_layer = scene.view_layers[0]
+        view_layer.objects.active = obj
+        obj.select_set(True, view_layer=view_layer)
+    return scene
+
+
+def view3d_window_region(context):
+    """The 3D Viewport's main region, preferring the one the button was pressed in."""
+    areas = [context.area] if context.area and context.area.type == "VIEW_3D" else []
+    areas += [a for a in context.screen.areas if a.type == "VIEW_3D"]
+    for area in areas:
+        for region in area.regions:
+            if region.type == "WINDOW":
+                return area, region
+    return None, None
+
+
 class MESHTUTOR_OT_start_lesson(Operator):
     bl_idname = "mesh_tutor.start_lesson"
     bl_label = "Start Lesson"
     bl_options = {"REGISTER", "UNDO"}
 
     lesson_id: StringProperty()
+    new_scene: BoolProperty(
+        name="Practice Scene",
+        description="Open the lesson in a new scene of its own",
+        default=True,
+        options={"SKIP_SAVE"},
+    )
 
     @classmethod
     def description(cls, context, properties):
         for item in lessons.course():
             if item["id"] == properties.lesson_id:
-                return item["summary"]
+                return item["summary"] + "\n\nOpens in a new practice scene, so your other work is untouched"
         return "Start this lesson"
 
     def execute(self, context):
@@ -54,7 +102,11 @@ class MESHTUTOR_OT_start_lesson(Operator):
         except lessons.LessonError as exc:
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}
-        props.load_lesson(context.scene.mesh_tutor, self.lesson_id, lesson)
+        if self.new_scene and context.window is not None:
+            scene = make_practice_scene(context, lesson["title"], lesson["start"])
+        else:
+            scene = context.scene
+        props.load_lesson(scene.mesh_tutor, self.lesson_id, lesson)
         return {"FINISHED"}
 
 
@@ -102,14 +154,88 @@ class MESHTUTOR_OT_set_mode(Operator):
         return context.active_object is not None
 
     def execute(self, context):
-        state = context.scene.mesh_tutor
-        mode = state.steps[state.current].mode
+        step = props.current_step(context.scene.mesh_tutor)
         try:
-            bpy.ops.object.mode_set(mode=mode)
-        except (RuntimeError, TypeError):
+            bpy.ops.object.mode_set(mode=step.mode)
+        except (RuntimeError, TypeError, AttributeError):
             self.report({"WARNING"}, "Select your mesh object first, then try again.")
             return {"CANCELLED"}
         return {"FINISHED"}
+
+
+class MESHTUTOR_OT_show_where(Operator):
+    bl_idname = "mesh_tutor.show_where"
+    bl_label = "Show Me"
+    bl_description = "Open the menu or editor tab where this command lives"
+
+    @classmethod
+    def poll(cls, context):
+        step = props.current_step(context.scene.mesh_tutor)
+        return step is not None and bool(step.open)
+
+    def execute(self, context):
+        target = json.loads(props.current_step(context.scene.mesh_tutor).open)
+        if "menu" in target:
+            menu = target["menu"]
+            if not hasattr(bpy.types, menu):
+                self.report({"ERROR"}, f"This version of Blender has no menu called {menu}.")
+                return {"CANCELLED"}
+            area, region = view3d_window_region(context)
+            if area is None:
+                self.report({"ERROR"}, "Open a 3D Viewport first.")
+                return {"CANCELLED"}
+            with context.temp_override(area=area, region=region):
+                bpy.ops.wm.call_menu(name=menu)
+            return {"FINISHED"}
+
+        tab = target.get("properties")
+        opened = False
+        for area in context.screen.areas:
+            if area.type != "PROPERTIES":
+                continue
+            try:
+                area.spaces.active.context = tab
+                opened = True
+            except TypeError:
+                pass  # that tab is not available, usually because nothing is selected
+        if not opened:
+            self.report(
+                {"WARNING"},
+                "Select your object first, and make sure a Properties editor is open.",
+            )
+            return {"CANCELLED"}
+        self.report({"INFO"}, "Opened the tab in the Properties editor on the right.")
+        return {"FINISHED"}
+
+
+class MESHTUTOR_OT_key_watch(Operator):
+    """Runs in the background during a lesson and notes key presses, passing every
+    event on untouched, so the keycaps in the viewport can light up."""
+
+    bl_idname = "mesh_tutor.key_watch"
+    bl_label = "Watch Key Presses"
+    bl_options = {"INTERNAL"}
+
+    def invoke(self, context, event):
+        if overlay.watching:
+            return {"CANCELLED"}
+        overlay.watching = True
+        context.window_manager.modal_handler_add(self)
+        return {"RUNNING_MODAL"}
+
+    def modal(self, context, event):
+        prefs = get_prefs(context)
+        state = getattr(context.scene, "mesh_tutor", None)
+        wanted = prefs is None or prefs.show_key_presses
+        if not overlay.watching or not wanted or not (state and state.steps):
+            overlay.watching = False
+            return {"CANCELLED", "PASS_THROUGH"}
+        if event.type not in IGNORED_EVENTS:
+            overlay.note_event(event)
+            for area in context.screen.areas:
+                if area.type == "VIEW_3D":
+                    area.tag_redraw()
+        return {"PASS_THROUGH"}
 
 
 class MESHTUTOR_OT_leave(Operator):
@@ -152,6 +278,8 @@ classes = (
     MESHTUTOR_OT_step,
     MESHTUTOR_OT_jump,
     MESHTUTOR_OT_set_mode,
+    MESHTUTOR_OT_show_where,
+    MESHTUTOR_OT_key_watch,
     MESHTUTOR_OT_leave,
     MESHTUTOR_OT_reset_progress,
 )

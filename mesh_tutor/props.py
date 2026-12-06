@@ -31,6 +31,9 @@ class MeshTutorStep(PropertyGroup):
     shortcuts: StringProperty()
     mode: EnumProperty(items=MODE_ITEMS, default="OBJECT")
     tip: StringProperty()
+    where: StringProperty()
+    open: StringProperty()  # JSON, see lessons.py
+    point_at: StringProperty()  # JSON, see lessons.py
     check: StringProperty()  # JSON, see lessons.CHECK_KEYS
     phase_index: IntProperty()
     done: BoolProperty()
@@ -51,6 +54,7 @@ class MeshTutorState(PropertyGroup):
     current: IntProperty(min=0)
     show_outline: BoolProperty(name="Lesson outline", default=False)
     show_why: BoolProperty(name="Why this step", default=True)
+    show_picture: BoolProperty(name="Picture", default=True)
 
 
 def clear_lesson(state):
@@ -61,6 +65,12 @@ def clear_lesson(state):
     state.phases.clear()
     state.steps.clear()
     state.current = 0
+
+
+def current_step(state):
+    if not state.steps:
+        return None
+    return state.steps[min(state.current, len(state.steps) - 1)]
 
 
 def load_lesson(state, lesson_id, lesson):
@@ -83,6 +93,9 @@ def load_lesson(state, lesson_id, lesson):
             s.shortcuts = SHORTCUT_SEP.join(step["shortcuts"])
             s.mode = step["mode"]
             s.tip = step["tip"]
+            s.where = step["where"]
+            s.open = json.dumps(step["open"]) if step["open"] else ""
+            s.point_at = json.dumps(step["point_at"]) if step["point_at"] else ""
             s.check = json.dumps(step["check"]) if step["check"] else ""
             s.phase_index = phase_index
 

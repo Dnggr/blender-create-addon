@@ -2,6 +2,7 @@
   "title": "Getting around",
   "summary": "Start here. You will learn to look around the 3D viewport, select and move objects, and add and remove them. Every later lesson uses these moves.",
   "estimated_minutes": 10,
+  "start": "cube",
   "phases": [
     {
       "title": "Look around",
@@ -12,45 +13,73 @@
           "instruction": "Hover over the viewport, hold the middle mouse button (press the scroll wheel down) and drag to orbit around the scene.",
           "why": "Orbiting is how you see a 3D object from every side. You will do it constantly.",
           "tool": "Orbit View",
-          "shortcuts": ["Middle Mouse drag"],
+          "shortcuts": [
+            "Middle Mouse drag"
+          ],
           "mode": "OBJECT",
-          "tip": "No middle mouse button? Drag the coloured axis gizmo at the top right of the viewport, or turn on Emulate 3 Button Mouse in Preferences > Input."
+          "tip": "No middle mouse button? Drag the coloured axis gizmo at the top right of the viewport, or turn on Emulate 3 Button Mouse in Preferences > Input.",
+          "where": "Or drag the coloured axis gizmo at the top right of the viewport"
         },
         {
           "title": "Zoom",
           "instruction": "Scroll the mouse wheel to zoom in and out.",
           "why": "Zooming in lets you work on small details; zooming out shows the whole model.",
           "tool": "Zoom View",
-          "shortcuts": ["Scroll Wheel"],
+          "shortcuts": [
+            "Scroll Wheel"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Or drag the magnifying-glass button under the axis gizmo"
         },
         {
           "title": "Pan",
           "instruction": "Hold Shift and the middle mouse button and drag to slide the view sideways.",
           "why": "Panning moves the view without turning it, so you can bring another part of the scene to the centre.",
           "tool": "Pan View",
-          "shortcuts": ["Shift+Middle Mouse drag"],
+          "shortcuts": [
+            "Shift+Middle Mouse drag"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Or drag the hand button under the axis gizmo"
         },
         {
           "title": "Use the preset views",
           "instruction": "Press Numpad 1 for the front view, Numpad 3 for the side view and Numpad 7 for the top view.",
           "why": "Preset views look straight along an axis. They make it easy to line things up and check proportions.",
           "tool": "Viewpoints",
-          "shortcuts": ["Numpad 1", "Numpad 3", "Numpad 7"],
+          "shortcuts": [
+            "Numpad 1",
+            "Numpad 3",
+            "Numpad 7"
+          ],
           "mode": "OBJECT",
-          "tip": "No number pad? Use View > Viewpoint, or turn on Emulate Numpad in Preferences > Input so the number row works instead."
+          "tip": "No number pad? Use View > Viewpoint, or turn on Emulate Numpad in Preferences > Input so the number row works instead.",
+          "where": "View > Viewpoint (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_view_viewpoint"
+          }
         },
         {
           "title": "Focus on an object",
           "instruction": "Click the cube to select it, then press Numpad . (the full stop key on the number pad) to zoom the view to it.",
           "why": "When you get lost, this brings the selected object back to the middle of the view. The Home key shows everything at once.",
           "tool": "Frame Selected",
-          "shortcuts": ["Left Click", "Numpad ."],
+          "shortcuts": [
+            "Left Click",
+            "Numpad ."
+          ],
           "mode": "OBJECT",
-          "tip": "If the scene has no cube, press Shift+A and choose Mesh > Cube."
+          "tip": "",
+          "where": "View > Frame Selected (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_view"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Click me, then Numpad ."
+          }
         }
       ]
     },
@@ -63,45 +92,100 @@
           "instruction": "Click the cube to select it; it gets an orange outline. Press Alt+A to deselect everything, then press A to select everything.",
           "why": "Blender acts on whatever is selected, so selecting is always the first move.",
           "tool": "Select",
-          "shortcuts": ["Left Click", "Alt+A", "A"],
+          "shortcuts": [
+            "Left Click",
+            "Alt+A",
+            "A"
+          ],
           "mode": "OBJECT",
-          "tip": "Shift+click adds an object to the selection instead of replacing it."
+          "tip": "Shift+click adds an object to the selection instead of replacing it.",
+          "where": "Select > All / None (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_select_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Click to select me"
+          }
         },
         {
           "title": "Move",
           "instruction": "With only the cube selected, press G and move the mouse. Click to put it down. Then press G, X and move the mouse: now it slides only left and right. Click to confirm.",
           "why": "G grabs (moves) things. Typing an axis letter (X, Y or Z) after it locks the movement to that axis.",
           "tool": "Move",
-          "shortcuts": ["G", "X"],
+          "shortcuts": [
+            "G",
+            "X"
+          ],
           "mode": "OBJECT",
-          "tip": "Right-click or press Esc while moving to cancel and put it back where it was."
+          "tip": "Right-click or press Esc while moving to cancel and put it back where it was.",
+          "where": "Object > Transform > Move (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Press G to move me"
+          }
         },
         {
           "title": "Rotate",
           "instruction": "Press R, Z, type 45 and press Enter to turn the cube 45 degrees.",
           "why": "Typing a number after the key gives an exact value instead of guessing with the mouse.",
           "tool": "Rotate",
-          "shortcuts": ["R", "Z", "45", "Enter"],
+          "shortcuts": [
+            "R",
+            "Z",
+            "45",
+            "Enter"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Object > Transform > Rotate (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "R, Z, 45, Enter"
+          }
         },
         {
           "title": "Scale",
           "instruction": "Press S, type 0.5 and press Enter to make the cube half its size.",
           "why": "S scales. G, R and S together are the three moves you will use most.",
           "tool": "Scale",
-          "shortcuts": ["S", "0.5", "Enter"],
+          "shortcuts": [
+            "S",
+            "0.5",
+            "Enter"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Object > Transform > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "S, 0.5, Enter"
+          }
         },
         {
           "title": "Undo",
           "instruction": "Press Ctrl+Z a few times to undo your last changes, and Ctrl+Shift+Z to redo them.",
           "why": "Knowing you can always undo makes it safe to experiment.",
           "tool": "Undo",
-          "shortcuts": ["Ctrl+Z", "Ctrl+Shift+Z"],
+          "shortcuts": [
+            "Ctrl+Z",
+            "Ctrl+Shift+Z"
+          ],
           "mode": "OBJECT",
-          "tip": "Undoing too far can also undo progress in this lesson. If that happens, click the step you want in the Lesson outline."
+          "tip": "Undoing too far can also undo progress in this lesson. If that happens, click the step you want in the Lesson outline.",
+          "where": "Edit > Undo (top bar)",
+          "open": {
+            "menu": "TOPBAR_MT_edit"
+          }
         }
       ]
     },
@@ -111,33 +195,70 @@
       "steps": [
         {
           "title": "Add a sphere",
-          "instruction": "Press Shift+A and choose Mesh > UV Sphere.",
+          "instruction": "Press Shift+A and choose Mesh > UV Sphere. It appears inside the cube, so press G, X, type 3 and press Enter to move it beside the cube.",
           "why": "Shift+A is the Add menu. Every model starts from something you add here.",
           "tool": "Add > Mesh > UV Sphere",
-          "shortcuts": ["Shift+A"],
+          "shortcuts": [
+            "Shift+A",
+            "G",
+            "X",
+            "3",
+            "Enter"
+          ],
           "mode": "OBJECT",
-          "tip": "New objects appear at the 3D cursor (the red and white ring). Shift+C puts the cursor back in the middle.",
-          "check": {"object": "Sphere"}
+          "tip": "New objects appear at the 3D cursor (the red and white ring in the middle). Shift+C puts the cursor back there if it moves.",
+          "where": "Add > Mesh > UV Sphere (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "check": {
+            "object": "Sphere"
+          }
         },
         {
           "title": "Delete it",
           "instruction": "With the sphere selected, press X and choose Delete.",
           "why": "X deletes whatever is selected.",
           "tool": "Delete",
-          "shortcuts": ["X"],
+          "shortcuts": [
+            "X"
+          ],
           "mode": "OBJECT",
           "tip": "",
-          "check": {"no_object": "Sphere"}
+          "where": "Object > Delete (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_object"
+          },
+          "point_at": {
+            "object": "Sphere",
+            "text": "Press X to delete me"
+          },
+          "check": {
+            "no_object": "Sphere"
+          }
         },
         {
           "title": "Duplicate the cube",
           "instruction": "Click the cube, press Shift+D, move the mouse to place the copy beside it and click.",
           "why": "Duplicating is quicker than building the same part twice.",
           "tool": "Duplicate",
-          "shortcuts": ["Shift+D"],
+          "shortcuts": [
+            "Shift+D"
+          ],
           "mode": "OBJECT",
           "tip": "",
-          "check": {"object": "Cube.001"}
+          "where": "Object > Duplicate Objects (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Shift+D to copy me"
+          },
+          "check": {
+            "object": "Cube",
+            "count": 2
+          }
         }
       ]
     }

@@ -2,6 +2,7 @@
   "title": "Simple wooden table",
   "summary": "You will make a tabletop from a cube, build one leg, mirror it into four, then soften the edges.",
   "estimated_minutes": 15,
+  "start": "cube",
   "phases": [
     {
       "title": "The tabletop",
@@ -9,7 +10,7 @@
       "steps": [
         {
           "title": "Start from the cube",
-          "instruction": "Click the default cube to select it. If your scene has none, press Shift+A and choose Mesh > Cube.",
+          "instruction": "Click the cube in the middle of the scene to select it.",
           "why": "A tabletop is a flat box, so a cube is the right starting shape.",
           "tool": "Select",
           "shortcuts": [
@@ -17,6 +18,14 @@
           ],
           "mode": "OBJECT",
           "tip": "",
+          "where": "Add > Mesh > Cube (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Click this cube"
+          },
           "check": {
             "object": "Cube"
           }
@@ -37,7 +46,15 @@
             "Enter"
           ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Object > Transform > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "S, Z, 0.08, Enter"
+          }
         },
         {
           "title": "Apply the scale",
@@ -48,7 +65,15 @@
             "Ctrl+A"
           ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "Object > Apply > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_object_apply"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+A > Scale"
+          }
         }
       ]
     },
@@ -69,8 +94,13 @@
           ],
           "mode": "OBJECT",
           "tip": "",
+          "where": "Add > Mesh > Cube (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_mesh_add"
+          },
           "check": {
-            "object": "Cube.001"
+            "object": "Cube",
+            "count": 2
           }
         },
         {
@@ -87,7 +117,15 @@
             "Z"
           ],
           "mode": "OBJECT",
-          "tip": "Press Numpad 7 for the top view to check that the leg sits inside the corner."
+          "tip": "Press Numpad 7 for the top view to check that the leg sits inside the corner.",
+          "where": "Object > Transform > Move (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Move me to a corner"
+          }
         },
         {
           "title": "Mirror it into four legs",
@@ -97,6 +135,14 @@
           "shortcuts": [],
           "mode": "OBJECT",
           "tip": "Without a Mirror Object, the leg mirrors across its own centre and the copies land on top of each other.",
+          "where": "Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Mirror",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Give me a Mirror modifier"
+          },
           "check": {
             "modifier": "MIRROR"
           }
@@ -119,6 +165,14 @@
           ],
           "mode": "EDIT",
           "tip": "Keep it small. If the bevel looks lopsided, the scale was not applied: go back to Object Mode, press Ctrl+A > Scale and try again.",
+          "where": "Edge > Bevel Edges (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Tab, A, Ctrl+B"
+          },
           "check": {
             "mode": "EDIT"
           }
@@ -135,6 +189,10 @@
           ],
           "mode": "OBJECT",
           "tip": "",
+          "where": "Right-click in the viewport > Shade Auto Smooth, or Object > Shade Auto Smooth",
+          "open": {
+            "menu": "VIEW3D_MT_object_context_menu"
+          },
           "check": {
             "mode": "OBJECT"
           }
@@ -150,7 +208,11 @@
             "Numpad 7"
           ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_view_viewpoint"
+          }
         }
       ]
     }
