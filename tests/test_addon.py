@@ -37,7 +37,7 @@ def main():
     # --- the course: every lesson loads, in order, with only known check keys ---
     course = lessons.course()
     ids = [item["id"] for item in course]
-    assert ids == sorted(ids) and len(ids) == 6, ids
+    assert ids == sorted(ids) and len(ids) == 10, ids
     assert ids[0] == "01_getting_around.json"
     for lesson_id in ids:
         with open(os.path.join(lessons.LESSON_DIR, lesson_id)) as f:
@@ -59,7 +59,7 @@ def main():
                 for combo in overlay.keycaps(step["shortcuts"]):
                     for label, events in combo:
                         typed = events is None
-                        assert not typed or label.replace(".", "", 1).isdigit(), f"{where}: unknown key {label!r}"
+                        assert not typed or label.lstrip("-").replace(".", "", 1).isdigit(), f"{where}: unknown key {label!r}"
         assert bpy.ops.mesh_tutor.start_lesson(lesson_id=lesson_id, new_scene=False) == {"FINISHED"}
         assert state.lesson_id == lesson_id and len(state.steps) >= 5, lesson_id
     try:

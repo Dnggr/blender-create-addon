@@ -1,0 +1,447 @@
+{
+  "title": "Human base mesh",
+  "summary": "Put it all together: a full human body with knees, elbows, hands, feet, neck and head, built as one mirrored mesh and smoothed with a Subdivision Surface. This is the base artists sculpt and rig from.",
+  "estimated_minutes": 45,
+  "start": "cube",
+  "phases": [
+    {
+      "title": "Torso",
+      "goal": "Shape the torso and set up symmetry.",
+      "steps": [
+        {
+          "title": "Shape the torso",
+          "instruction": "Click the cube. Press S, 0.4, Enter, then S, Y, 0.55, Enter, then S, Z, 1.4, Enter.",
+          "why": "The torso sets the scale of the whole body. Everything else is measured against it.",
+          "tool": "Scale",
+          "shortcuts": [
+            "S",
+            "0.4",
+            "Enter",
+            "S",
+            "Y",
+            "0.55",
+            "Enter",
+            "S",
+            "Z",
+            "1.4",
+            "Enter"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Object > Transform > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "This becomes the torso"
+          },
+          "check": {
+            "object": "Cube"
+          }
+        },
+        {
+          "title": "Apply the scale",
+          "instruction": "Press Ctrl+A and choose Scale.",
+          "why": "Extrude, bevel and the Mirror modifier all work in real sizes. Stretched scale distorts them.",
+          "tool": "Apply Scale",
+          "shortcuts": [
+            "Ctrl+A"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Object > Apply > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_object_apply"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+A > Scale"
+          }
+        },
+        {
+          "title": "Cut down the middle",
+          "instruction": "Press Tab for Edit Mode. Press Ctrl+R and hover over the top front edge until a yellow line runs down the middle of the mesh. Click, then right-click to keep it exactly centred.",
+          "why": "A cut exactly down the middle is the line the two halves will mirror across.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Tab",
+            "Ctrl+R",
+            "Right Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+R, hover my top edge"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Delete the left half",
+          "instruction": "Press Numpad 1 for the front view and Alt+Z to see through the mesh. Press 1 for vertex select, drag a box around every vertex left of the middle line, then press X and choose Vertices.",
+          "why": "You only need to model one side of a symmetrical character. The other side will be generated for you.",
+          "tool": "Delete Vertices",
+          "shortcuts": [
+            "Numpad 1",
+            "Alt+Z",
+            "1",
+            "Left Click drag",
+            "X"
+          ],
+          "mode": "EDIT",
+          "tip": "X-ray (Alt+Z) lets the box catch the vertices at the back too. Without it, only the front ones are selected.",
+          "where": "Mesh > Delete > Vertices (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_delete"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
+        },
+        {
+          "title": "Add a Mirror modifier",
+          "instruction": "In the Properties editor open the Modifiers tab (blue wrench), click Add Modifier and choose Generate > Mirror. Keep Axis on X and turn on Clipping. Press Alt+Z to turn X-ray off again.",
+          "why": "The Mirror modifier shows the missing half as a live copy of the one you edit. Clipping keeps the middle vertices on the mirror line, so the two halves never come apart.",
+          "tool": "Mirror modifier",
+          "shortcuts": [
+            "Alt+Z"
+          ],
+          "mode": "EDIT",
+          "tip": "Forget Clipping and the halves can drift apart or overlap when you move things near the middle.",
+          "where": "Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Mirror",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "check": {
+            "modifier": "MIRROR"
+          }
+        },
+        {
+          "title": "Add chest and waist lines",
+          "instruction": "Press Ctrl+R, hover over a vertical edge on the side of the torso, scroll to 2 cuts, click and right-click.",
+          "why": "Two horizontal loops split the torso into hips, waist and chest, and give the arms a face at shoulder height.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R",
+            "Scroll Wheel",
+            "Right Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+R on my side"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Legs",
+      "goal": "Grow a leg with a knee and a foot.",
+      "steps": [
+        {
+          "title": "Mark where the leg starts",
+          "instruction": "Press Ctrl+R and hover over the bottom front edge. Click, slide the line toward the middle and click when it is a quarter of the way from the middle.",
+          "why": "The outer part of the bottom becomes the hip and leg; the inner strip keeps a gap between the legs.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R",
+            "Left Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+R on my bottom edge"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Thigh",
+          "instruction": "Press 3 for face select and click the outer bottom face. Press E, 0.8, Enter, then S, 0.85, Enter.",
+          "why": "The thigh is the longest segment of the leg and tapers toward the knee.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "3",
+            "E",
+            "0.8",
+            "Enter",
+            "S",
+            "0.85",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Select my outer bottom face"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Shin",
+          "instruction": "Press E, 0.8, Enter, then S, 0.85, Enter.",
+          "why": "The edge loop between thigh and shin is the knee. Joints need a loop like this so the leg can bend later.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.8",
+            "Enter",
+            "S",
+            "0.85",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Foot",
+          "instruction": "Press E, 0.1, Enter for the ankle. Click the front face of that short section, press E, 0.3, Enter.",
+          "why": "The foot points forward from the ankle, like on the low-poly character.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.1",
+            "Enter",
+            "E",
+            "0.3",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Arms",
+      "goal": "Grow an arm with an elbow and a hand.",
+      "steps": [
+        {
+          "title": "Upper arm",
+          "instruction": "Click the top face on the side of the torso. Press E, 0.6, Enter, then S, 0.85, Enter.",
+          "why": "The arm starts at the shoulder, the top of the torso's side.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.6",
+            "Enter",
+            "S",
+            "0.85",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Select my upper side face"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Forearm",
+          "instruction": "Press E, 0.55, Enter, then S, 0.8, Enter.",
+          "why": "The loop between the upper arm and the forearm is the elbow.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.55",
+            "Enter",
+            "S",
+            "0.8",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Hand",
+          "instruction": "Press E, 0.25, Enter, then S, Y, 0.5, Enter to flatten it.",
+          "why": "A flat paddle is enough for a base mesh hand. The Hand lesson shows how to model fingers into it.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.25",
+            "Enter",
+            "S",
+            "Y",
+            "0.5",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Neck and head",
+      "goal": "Finish the body with a neck and head.",
+      "steps": [
+        {
+          "title": "Neck",
+          "instruction": "Click the narrow face on top of the torso, next to the middle line. Press E, 0.12, Enter, then S, 0.8, Enter.",
+          "why": "The neck grows from the middle of the shoulders.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.12",
+            "Enter",
+            "S",
+            "0.8",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Select my top middle face"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Head",
+          "instruction": "Press E, 0.06, Enter, then S, 1.8, Enter. Then press E, 0.4, Enter.",
+          "why": "A widened step for the jaw, then the height of the head. A real body is about seven and a half heads tall; check yours by eye.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.06",
+            "Enter",
+            "S",
+            "1.8",
+            "Enter",
+            "E",
+            "0.4",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Smooth body",
+      "goal": "Smooth the cage into a body.",
+      "steps": [
+        {
+          "title": "Add Subdivision Surface",
+          "instruction": "Press Tab to return to Object Mode. Press Ctrl+2, then right-click and choose Shade Smooth.",
+          "why": "The blocky cage becomes a smooth body. You keep shaping it by moving the cage's vertices.",
+          "tool": "Subdivision Surface",
+          "shortcuts": [
+            "Tab",
+            "Ctrl+2",
+            "Right Click"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Subdivision Surface",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "check": {
+            "modifier": "SUBSURF"
+          }
+        },
+        {
+          "title": "Check the proportions",
+          "instruction": "Press Numpad 1 for the front view and Numpad 3 for the side, then orbit around the body.",
+          "why": "From here you can refine shapes by moving vertices, or sculpt on top of it.",
+          "tool": "Viewpoints",
+          "shortcuts": [
+            "Numpad 1",
+            "Numpad 3",
+            "Middle Mouse drag"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_view_viewpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

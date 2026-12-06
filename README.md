@@ -44,6 +44,10 @@ preferences, so it carries over between files; you can reset it in the same plac
 | 4 | Low-poly coffee mug | Inset and extrude to hollow, loop cuts, bridge edge loops, subdivision |
 | 5 | Low-poly tree | Taper with extrude and scale, proportional editing, flat shading |
 | 6 | Sword from a flat outline | Turning a 2D shape into 3D with the Solidify modifier |
+| 7 | Low-poly character | Mirror modifier with clipping, extruding legs, arms and a head from one cube |
+| 8 | Hand | Individual insets, pivot point, jointed fingers, thumb, Subdivision Surface |
+| 9 | Stylized head | Subdivide, mirrored subdivision modeling, eye sockets, nose, ears, neck |
+| 10 | Human base mesh | A full mirrored body with knees and elbows, smoothed: the base for sculpting and rigging |
 
 ## Write a lesson
 
@@ -85,7 +89,7 @@ Requires Blender 4.2 or newer.
 
 ```bash
 blender --command extension build --source-dir mesh_tutor --output-dir dist
-blender --command extension install-file -r user_default -e dist/mesh_tutor-0.4.0.zip
+blender --command extension install-file -r user_default -e dist/mesh_tutor-0.5.0.zip
 ```
 
 Or drag the zip from `dist/` into a Blender window.

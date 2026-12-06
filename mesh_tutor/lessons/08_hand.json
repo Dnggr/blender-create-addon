@@ -1,0 +1,346 @@
+{
+  "title": "Hand",
+  "summary": "Model a stylized hand: a palm, four separate fingers with joints, a thumb and a wrist, smoothed with a Subdivision Surface. You will meet individual insets and the pivot point.",
+  "estimated_minutes": 30,
+  "start": "cube",
+  "phases": [
+    {
+      "title": "The palm",
+      "goal": "Shape the palm and cut it into four columns, one per finger.",
+      "steps": [
+        {
+          "title": "Shape the palm",
+          "instruction": "Click the cube. Press S, 0.5, Enter, then S, Y, 0.3, Enter.",
+          "why": "A palm is a flat block: about as wide as it is tall, and thin from front to back.",
+          "tool": "Scale",
+          "shortcuts": [
+            "S",
+            "0.5",
+            "Enter",
+            "S",
+            "Y",
+            "0.3",
+            "Enter"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Object > Transform > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_transform_object"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "This becomes the palm"
+          },
+          "check": {
+            "object": "Cube"
+          }
+        },
+        {
+          "title": "Apply the scale",
+          "instruction": "Press Ctrl+A and choose Scale.",
+          "why": "Extrude, bevel and the Mirror modifier all work in real sizes. Stretched scale distorts them.",
+          "tool": "Apply Scale",
+          "shortcuts": [
+            "Ctrl+A"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Object > Apply > Scale (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_object_apply"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+A > Scale"
+          }
+        },
+        {
+          "title": "Cut four columns",
+          "instruction": "Press Tab for Edit Mode. Press Ctrl+R, hover over the top front edge, and scroll the mouse wheel until there are 3 yellow lines. Click, then right-click to keep them evenly spaced.",
+          "why": "Three cuts make four columns, and each column on top becomes a finger.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Tab",
+            "Ctrl+R",
+            "Scroll Wheel",
+            "Right Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+R on my top edge"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Fingers",
+      "goal": "Separate four fingers and give each three segments.",
+      "steps": [
+        {
+          "title": "Select the finger faces",
+          "instruction": "Press 3 for face select. Click one face on top of the palm, then Shift+click the other three.",
+          "why": "Each finger grows from one of these faces.",
+          "tool": "Select",
+          "shortcuts": [
+            "3",
+            "Left Click",
+            "Shift+Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Click a face, then Shift+click to add more. Shift+click a selected face again to remove it.",
+          "point_at": {
+            "object": "Cube",
+            "text": "Select my four top faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Separate the fingers",
+          "instruction": "Press I, then press I again so each face is inset on its own. Move the mouse a little and click when there is a thin border around each face.",
+          "why": "An individual inset leaves a strip between the faces, so the fingers come out separately instead of as one block.",
+          "tool": "Inset Faces (Individual)",
+          "shortcuts": [
+            "I",
+            "I"
+          ],
+          "mode": "EDIT",
+          "tip": "If the four faces inset as one big face, press I once more to switch to individual.",
+          "where": "Face > Inset Faces (3D Viewport header, in Edit Mode); tick Individual in the panel at the bottom left",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Scale each finger on its own",
+          "instruction": "Press . (full stop) on the main keyboard to open the Pivot Point menu and choose Individual Origins.",
+          "why": "With Individual Origins, scaling shrinks each finger around its own centre instead of pulling all four together.",
+          "tool": "Pivot Point",
+          "shortcuts": [
+            "."
+          ],
+          "mode": "EDIT",
+          "tip": "Remember to set it back to Median Point when you are done with the hand.",
+          "where": "Pivot Point menu in the 3D Viewport header (the icon of two linked circles, left of the magnet)"
+        },
+        {
+          "title": "First finger segment",
+          "instruction": "Press E, 0.45, Enter, then S, 0.9, Enter.",
+          "why": "Fingers bend at joints, so build them from segments. Each extrude adds one segment and the edge ring between them is a knuckle.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.45",
+            "Enter",
+            "S",
+            "0.9",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Second segment",
+          "instruction": "Press E, 0.35, Enter, then S, 0.85, Enter.",
+          "why": "Each segment is a little shorter and thinner than the one before, as on a real finger.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.35",
+            "Enter",
+            "S",
+            "0.85",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Fingertips",
+          "instruction": "Press E, 0.25, Enter, then S, 0.8, Enter.",
+          "why": "The last segment is the shortest and tapers most.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.25",
+            "Enter",
+            "S",
+            "0.8",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thumb and wrist",
+      "goal": "Add a thumb from the side and a wrist from the bottom.",
+      "steps": [
+        {
+          "title": "Cut for the thumb",
+          "instruction": "Press Ctrl+R and hover over a vertical edge on the left side of the palm, so a horizontal line appears. Click, then right-click to keep it in the middle.",
+          "why": "The thumb grows from the lower half of the palm's side, so that side needs its own face.",
+          "tool": "Loop Cut",
+          "shortcuts": [
+            "Ctrl+R",
+            "Right Click"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Edge > Loop Cut and Slide, or the Loop Cut tool in the left toolbar",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_edges"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Ctrl+R on my left side"
+          },
+          "check": {
+            "mode": "EDIT"
+          }
+        },
+        {
+          "title": "Grow the thumb",
+          "instruction": "Click the lower face on the left side of the palm. Press E, 0.3, Enter, then E, 0.3, Enter again, then S, 0.8, Enter.",
+          "why": "Two segments are enough for a stylized thumb. It points out to the side, the way a relaxed thumb does.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "E",
+            "0.3",
+            "Enter",
+            "E",
+            "0.3",
+            "Enter",
+            "S",
+            "0.8",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Select my lower left face"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        },
+        {
+          "title": "Add the wrist",
+          "instruction": "Click a face on the bottom of the palm and Shift+click the other three. Press E, type 0.4 and press Enter.",
+          "why": "The wrist connects the hand to an arm later, so it comes straight out of the bottom.",
+          "tool": "Extrude Region",
+          "shortcuts": [
+            "Shift+Click",
+            "E",
+            "0.4",
+            "Enter"
+          ],
+          "mode": "EDIT",
+          "tip": "",
+          "where": "Face > Extrude Faces (3D Viewport header, in Edit Mode)",
+          "open": {
+            "menu": "VIEW3D_MT_edit_mesh_faces"
+          },
+          "point_at": {
+            "object": "Cube",
+            "text": "Select my four bottom faces"
+          },
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Smooth it",
+      "goal": "Turn the blocky hand into a soft one.",
+      "steps": [
+        {
+          "title": "Add Subdivision Surface",
+          "instruction": "Press Tab to return to Object Mode. Press Ctrl+2, then right-click and choose Shade Smooth.",
+          "why": "Subdivision rounds every block into a smooth form. Modeling a simple cage and letting subdivision smooth it is how most characters are made.",
+          "tool": "Subdivision Surface",
+          "shortcuts": [
+            "Tab",
+            "Ctrl+2",
+            "Right Click"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "Properties editor (right) > Modifiers tab (blue wrench) > Add Modifier > Generate > Subdivision Surface",
+          "open": {
+            "properties": "MODIFIER"
+          },
+          "check": {
+            "modifier": "SUBSURF"
+          }
+        },
+        {
+          "title": "Look at your hand",
+          "instruction": "Orbit around the hand. Press Tab to see the simple cage you built inside the smooth shape.",
+          "why": "Seeing the cage and the result together is how you learn where to add edges for the shape you want.",
+          "tool": "Orbit View",
+          "shortcuts": [
+            "Middle Mouse drag",
+            "Tab"
+          ],
+          "mode": "OBJECT",
+          "tip": "",
+          "where": "View > Viewpoint (3D Viewport header)",
+          "open": {
+            "menu": "VIEW3D_MT_view_viewpoint"
+          }
+        }
+      ]
+    }
+  ]
+}
