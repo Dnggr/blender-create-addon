@@ -3,10 +3,8 @@ import textwrap
 import bpy
 from bpy.types import Panel
 
-from . import ops, props
+from . import checks, lessons, ops, props
 
-# What bpy.context.mode reports for each lesson mode.
-CONTEXT_MODES = {"OBJECT": {"OBJECT"}, "EDIT": {"EDIT_MESH"}, "SCULPT": {"SCULPT"}}
 MODE_LABELS = {item[0]: item[1] for item in props.MODE_ITEMS}
 
 
@@ -44,69 +42,44 @@ class MESHTUTOR_PT_main(Panel):
         if state.steps:
             self.draw_lesson(context, state)
         else:
-            self.draw_setup(context, state)
+            self.draw_course(context)
 
-    def draw_setup(self, context, state):
+    def draw_course(self, context):
         layout = self.layout
-        col = layout.column()
-        col.label(text="What do you want to model?")
-        col.prop(state, "image_path", text="")
-        col.prop(state, "level")
-        col.prop(state, "notes")
+        course = lessons.course()
+        done = ops.completed_ids(context)
+        finished = sum(1 for item in course if item["id"] in done)
 
-        if ops.is_busy():
-            box = layout.box()
-            box.label(text=f"Writing your lesson... {ops.elapsed_seconds()}s", icon="SORTTIME")
-            wrapped(box, context, "This usually takes under a minute. You can keep using Blender.")
-            return
-
-        if ops.last_error:
-            wrapped(layout.box(), context, ops.last_error, icon="ERROR")
-
-        # Whichever way the learner can actually use goes first.
-        has_key = bool(ops.get_api_key(context))
-        if has_key:
-            self.draw_api(context, has_key)
-        self.draw_chatbot(context)
-        self.draw_library(context, state)
-        if not has_key:
-            self.draw_api(context, has_key)
-
-    def draw_api(self, context, has_key):
-        box = self.layout.box()
-        box.label(text="One click, with an API key", icon="OUTLINER_OB_LIGHT")
-        row = box.row()
-        row.scale_y = 1.4
-        row.enabled = has_key
-        row.operator("mesh_tutor.generate", icon="PLAY")
-        if not has_key:
-            wrapped(
-                box,
-                context,
-                "Paid. Add an Anthropic API key in Preferences > Add-ons > Mesh Tutor "
-                "to turn this on.",
+        layout.label(text="Learn mesh modeling", icon="MESH_MONKEY")
+        if course:
+            layout.progress(
+                factor=finished / len(course), text=f"{finished} of {len(course)} lessons done"
             )
 
-    def draw_chatbot(self, context):
-        box = self.layout.box()
-        box.label(text="Free: use an AI chatbot", icon="COPYDOWN")
-        box.operator("mesh_tutor.copy_prompt", text="1. Copy Prompt", icon="COPYDOWN")
-        wrapped(
-            box,
-            context,
-            "2. Open a chatbot that accepts pictures, such as the free plan at "
-            "claude.ai. Paste the prompt, attach your picture and send.",
-        )
-        wrapped(box, context, "3. Copy the chatbot's whole answer, then:")
-        row = box.row()
-        row.scale_y = 1.3
-        row.operator("mesh_tutor.paste_lesson", text="Paste Lesson", icon="PASTEDOWN")
+        next_up = next((item for item in course if item["id"] not in done), None)
+        if next_up:
+            box = layout.box()
+            box.label(text="Next up", icon="PLAY")
+            box.label(text=next_up["title"])
+            wrapped(box, context, next_up["summary"])
+            row = box.row()
+            row.scale_y = 1.4
+            row.operator("mesh_tutor.start_lesson", text="Start", icon="PLAY").lesson_id = next_up["id"]
+        elif course:
+            layout.label(text="Course complete. Well done!", icon="FUND")
 
-    def draw_library(self, context, state):
-        box = self.layout.box()
-        box.label(text="Free: ready-made lessons", icon="BOOKMARKS")
-        box.prop(state, "library", text="")
-        box.operator("mesh_tutor.load_library", icon="PLAY")
+        layout.separator()
+        layout.label(text="All lessons")
+        col = layout.column(align=True)
+        for number, item in enumerate(course, 1):
+            text = f"{number}. {item['title']}"
+            if item["minutes"]:
+                text += f"  ({item['minutes']} min)"
+            col.operator(
+                "mesh_tutor.start_lesson",
+                text=text,
+                icon="CHECKMARK" if item["id"] in done else "DOT",
+            ).lesson_id = item["id"]
 
     def draw_lesson(self, context, state):
         layout = self.layout
@@ -117,9 +90,7 @@ class MESHTUTOR_PT_main(Panel):
         done = sum(1 for s in steps if s.done)
 
         layout.label(text=state.lesson_title, icon="MESH_MONKEY")
-        layout.progress(
-            factor=done / len(steps), text=f"{done} of {len(steps)} steps done"
-        )
+        layout.progress(factor=done / len(steps), text=f"{done} of {len(steps)} steps done")
 
         box = layout.box()
         box.label(
@@ -140,7 +111,7 @@ class MESHTUTOR_PT_main(Panel):
             wrapped(box, context, "   ".join(keys), icon="EVENT_RETURN")
         if step.tool:
             box.label(text=step.tool, icon="TOOL_SETTINGS")
-        if context.mode not in CONTEXT_MODES[step.mode]:
+        if context.mode not in checks.CONTEXT_MODES[step.mode]:
             box.operator(
                 "mesh_tutor.set_mode",
                 text=f"Switch to {MODE_LABELS[step.mode]}",
@@ -148,6 +119,8 @@ class MESHTUTOR_PT_main(Panel):
             )
         if step.tip:
             wrapped(box.box(), context, step.tip, icon="LIGHT")
+        if checks.step_done(context, step.check):
+            wrapped(box, context, "Looks right. Click Done, Next when finished.", icon="CHECKBOX_HLT")
 
         if step.why:
             header, body = layout.panel_prop(state, "show_why")
@@ -166,8 +139,13 @@ class MESHTUTOR_PT_main(Panel):
             text="Finish" if last else "Done, Next",
             icon="CHECKMARK" if last else "TRIA_RIGHT",
         ).direction = 1
-        if done == len(steps):
-            layout.label(text="Lesson complete. Nice work!", icon="FUND")
+
+        if ops.lesson_finished(state):
+            box = layout.box()
+            box.label(text="Lesson complete. Nice work!", icon="FUND")
+            row = box.row()
+            row.scale_y = 1.3
+            row.operator("mesh_tutor.leave", text="Back to Course", icon="FORWARD")
 
         header, body = layout.panel_prop(state, "show_outline")
         header.label(text="Lesson outline")
@@ -190,11 +168,9 @@ class MESHTUTOR_PT_main(Panel):
                     emboss=(i == index),
                 ).index = i
 
-        layout.separator()
-        row = layout.row(align=True)
-        if state.image_path:
-            row.operator("mesh_tutor.add_reference", text="Show Picture", icon="IMAGE_DATA")
-        row.operator("mesh_tutor.clear", icon="TRASH")
+        if not ops.lesson_finished(state):
+            layout.separator()
+            layout.operator("mesh_tutor.leave", icon="LOOP_BACK")
 
 
 def register():

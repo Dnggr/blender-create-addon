@@ -1,44 +1,58 @@
 # Mesh Tutor
 
-A Blender add-on that turns a reference picture into a step-by-step modeling lesson.
-You pick a picture, Claude looks at it and writes a lesson split into phases and
-steps, and a sidebar panel walks you through it while you model.
+A Blender add-on that teaches mesh modeling step by step, inside Blender. It is a
+course of ready-made lessons, from finding your way around the viewport to complete
+small models. Everything runs offline: no account, no internet, no AI.
 
 ## Use it
 
-In the 3D viewport press `N` and open the **Mesh Tutor** tab. Choose a picture and
-your level, then get a lesson in one of three ways:
+1. In the 3D viewport press `N` and open the **Mesh Tutor** tab.
+2. Click **Start** on the next lesson, or pick any lesson from the list.
+3. Read the step, do it in the viewport, and click **Done, Next**.
 
-| Way | Cost | How |
+While you work, the panel watches the scene. When it can see you have done a step
+(for example, a cylinder now exists, or you are in Edit Mode with face select on), it
+shows a tick. Steps it cannot check are up to you. A **Switch to Edit Mode** button
+appears if you are in the wrong mode, and **Lesson outline** lets you jump to any step.
+
+Finished lessons are ticked in the course list. Progress is kept in your Blender
+preferences, so it carries over between files; you can reset it in
+*Preferences > Add-ons > Mesh Tutor*.
+
+## The course
+
+| # | Lesson | Teaches |
 |---|---|---|
-| AI chatbot | Free | **Copy Prompt**, paste it into any chatbot that accepts pictures (such as the free plan at claude.ai) with your picture attached, copy the whole answer, click **Paste Lesson** |
-| Ready-made lessons | Free, offline | Pick one (mug, sword, table, tree) and click **Start Lesson**. No picture needed |
-| API key | Paid per lesson | Click **Create Lesson**. One click, no copying |
+| 1 | Getting around | Orbit, zoom, pan, preset views, select, move/rotate/scale, add/delete |
+| 2 | Edit Mode basics | Vertices, edges, faces; extrude, inset, loop cut, bevel |
+| 3 | Simple wooden table | Scaling primitives, applying scale, Mirror modifier, bevel |
+| 4 | Low-poly coffee mug | Inset and extrude to hollow, loop cuts, bridge edge loops, subdivision |
+| 5 | Low-poly tree | Taper with extrude and scale, proportional editing, flat shading |
+| 6 | Sword from a flat outline | Turning a 2D shape into 3D with the Solidify modifier |
 
-Then read the step, do it, and click **Done, Next**.
+## Write a lesson
 
-The picture is also placed in the scene facing the front view (`Numpad 1`), and the
-lesson is saved inside the `.blend` file, so you can close Blender and carry on later.
+A lesson is a JSON file in `mesh_tutor/lessons/`. Files are taught in filename order,
+so name it with a number, such as `07_chair.json`. Copy an existing lesson for the
+shape. A step can have a `check` that the panel tests against the scene:
 
-## Setup
+| Key | Ticks when |
+|---|---|
+| `mode` | the learner is in `OBJECT`, `EDIT` or `SCULPT` mode |
+| `select_mode` | Edit Mode select mode is `VERTEX`, `EDGE` or `FACE` |
+| `object` | a mesh with this name exists (`Cylinder` also matches `Cylinder.001`) |
+| `no_object` | no mesh has exactly this name |
+| `modifier` | some mesh has a modifier of this type, such as `MIRROR` or `SUBSURF` |
 
-- Blender 4.2 or newer. That is all the free ways need.
-- Optional, for one-click lessons: an Anthropic API key from
-  <https://platform.claude.com>, pasted into *Preferences > Add-ons > Mesh Tutor*.
-  Each lesson is one paid API request. If the field is empty, the `ANTHROPIC_API_KEY`
-  environment variable is used. *Preferences > System > Network > Allow Online Access*
-  must be on.
-
-## Add a ready-made lesson
-
-Drop a `.json` file into `mesh_tutor/lessons/` in the same shape as the others, and
-rebuild. A lesson a chatbot gave you works too: save its answer as a `.json` file.
+Run the tests after adding a lesson; they load every file and reject unknown keys.
 
 ## Build and install
 
+Requires Blender 4.2 or newer.
+
 ```bash
 blender --command extension build --source-dir mesh_tutor --output-dir dist
-blender --command extension install-file -r user_default -e dist/mesh_tutor-0.2.0.zip
+blender --command extension install-file -r user_default -e dist/mesh_tutor-0.3.0.zip
 ```
 
 Or drag the zip from `dist/` into a Blender window.
@@ -46,7 +60,7 @@ Or drag the zip from `dist/` into a Blender window.
 ## Tests
 
 ```bash
-blender -b --factory-startup --python tests/test_addon.py   # logic, with the API faked
+blender -b --factory-startup --python tests/test_addon.py   # lessons, checks, progress
 blender --python tests/ui_shot.py                           # screenshots the panel
 ```
 
@@ -54,8 +68,9 @@ blender --python tests/ui_shot.py                           # screenshots the pa
 
 | File | What it does |
 |---|---|
-| `mesh_tutor/ai.py` | The prompt, the lesson schema, the Claude API call, and reading pasted answers |
-| `mesh_tutor/props.py` | Lesson data stored on the scene |
-| `mesh_tutor/ops.py` | Buttons: create, copy prompt, paste, library, next/back, switch mode |
+| `mesh_tutor/lessons/` | The lessons |
+| `mesh_tutor/lessons.py` | Reads and validates lesson files |
+| `mesh_tutor/checks.py` | Tests the scene against a step's check |
+| `mesh_tutor/props.py` | The running lesson, stored on the scene |
+| `mesh_tutor/ops.py` | Buttons: start, next/back, jump, switch mode, leave, reset |
 | `mesh_tutor/ui.py` | The sidebar panel |
-| `mesh_tutor/lessons/` | The ready-made lessons |

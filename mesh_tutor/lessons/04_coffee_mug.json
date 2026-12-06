@@ -1,6 +1,6 @@
 {
   "title": "Low-poly coffee mug",
-  "summary": "A ready-made lesson. You will turn a cylinder into a mug with a hollow inside and a handle.",
+  "summary": "You will turn a cylinder into a mug with a hollow inside and a handle.",
   "estimated_minutes": 20,
   "phases": [
     {
@@ -16,7 +16,10 @@
             "Shift+A"
           ],
           "mode": "OBJECT",
-          "tip": "The settings panel disappears as soon as you do anything else, so set Vertices straight away."
+          "tip": "The settings panel disappears as soon as you do anything else, so set Vertices straight away.",
+          "check": {
+            "object": "Cylinder"
+          }
         },
         {
           "title": "Make it taller",
@@ -48,7 +51,11 @@
             "3"
           ],
           "mode": "EDIT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
         },
         {
           "title": "Inset the rim",
@@ -124,7 +131,10 @@
             "Ctrl+2"
           ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "modifier": "SUBSURF"
+          }
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "title": "Low-poly tree",
-  "summary": "A ready-made lesson. You will build a tapered trunk with extrude and scale, shape a faceted canopy with proportional editing, and finish it in the flat-shaded low-poly style.",
+  "summary": "You will build a tapered trunk with extrude and scale, shape a faceted canopy with proportional editing, and finish it in the flat-shaded low-poly style.",
   "estimated_minutes": 15,
   "phases": [
     {
@@ -12,16 +12,27 @@
           "instruction": "Press Shift+A and choose Mesh > Cylinder. In the panel at the bottom left, set Vertices to 8.",
           "why": "Low-poly style uses few sides on purpose, and 8 is enough for a trunk.",
           "tool": "Add > Mesh > Cylinder",
-          "shortcuts": ["Shift+A"],
+          "shortcuts": [
+            "Shift+A"
+          ],
           "mode": "OBJECT",
-          "tip": "Delete the default cube first (click it, press X) if it is in the way."
+          "tip": "Delete the default cube first (click it, press X) if it is in the way.",
+          "check": {
+            "object": "Cylinder"
+          }
         },
         {
           "title": "Make it a trunk",
           "instruction": "Press S, 0.25, Enter, then S, Z, 4, Enter. Press G, Z, 1, Enter to stand it on the ground.",
           "why": "Scaling sets the trunk's thickness and height. Moving it up by half its height puts its base on the ground.",
           "tool": "Scale",
-          "shortcuts": ["S", "S", "Z", "G", "Z"],
+          "shortcuts": [
+            "S",
+            "S",
+            "Z",
+            "G",
+            "Z"
+          ],
           "mode": "OBJECT",
           "tip": ""
         },
@@ -30,16 +41,27 @@
           "instruction": "Press Tab for Edit Mode and press 3 for face select. Click the top face, then press S, 0.6, Enter.",
           "why": "Trunks get thinner as they rise. Scaling the top face tapers the whole shape.",
           "tool": "Scale",
-          "shortcuts": ["Tab", "3", "S"],
+          "shortcuts": [
+            "Tab",
+            "3",
+            "S"
+          ],
           "mode": "EDIT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "FACE"
+          }
         },
         {
           "title": "Extend it upward",
           "instruction": "With the top face still selected, press E, move the mouse up a little and click. Then press S, 0.7, Enter.",
           "why": "Extrude grows new geometry from a face. Extruding and scaling in turn is how you build tapered shapes.",
           "tool": "Extrude Region",
-          "shortcuts": ["E", "S"],
+          "shortcuts": [
+            "E",
+            "S"
+          ],
           "mode": "EDIT",
           "tip": ""
         }
@@ -54,27 +76,52 @@
           "instruction": "Press Tab to return to Object Mode. Press Shift+A, choose Mesh > Ico Sphere and set Subdivisions to 2 in the panel. Press G, Z, 2.8, Enter, then S, 1.3, Enter.",
           "why": "An ico sphere is made of triangles of similar size, which gives the faceted look of low-poly trees.",
           "tool": "Add > Mesh > Ico Sphere",
-          "shortcuts": ["Tab", "Shift+A", "G", "Z", "S"],
+          "shortcuts": [
+            "Tab",
+            "Shift+A",
+            "G",
+            "Z",
+            "S"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "object": "Icosphere"
+          }
         },
         {
           "title": "Make it lumpy",
           "instruction": "Press Tab and press 1 for vertex select. Press O to turn on Proportional Editing. Click a vertex, press G and drag it outward; scroll the mouse wheel to change how far the effect spreads. Repeat for a few vertices.",
           "why": "Proportional editing moves nearby vertices too, with a falloff. It shapes organic forms without moving each vertex by hand.",
           "tool": "Proportional Editing",
-          "shortcuts": ["Tab", "1", "O", "G"],
+          "shortcuts": [
+            "Tab",
+            "1",
+            "O",
+            "G"
+          ],
           "mode": "EDIT",
-          "tip": "Press O again when you finish, or every later move will drag the neighbours too."
+          "tip": "Press O again when you finish, or every later move will drag the neighbours too.",
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "VERTEX"
+          }
         },
         {
           "title": "Add a second clump",
           "instruction": "Press Tab to return to Object Mode. Press Shift+D, move the copy up and to one side, and click. Then press S, 0.7, Enter.",
           "why": "Overlapping clumps break up the outline so the tree looks less like a ball.",
           "tool": "Duplicate",
-          "shortcuts": ["Tab", "Shift+D", "S"],
+          "shortcuts": [
+            "Tab",
+            "Shift+D",
+            "S"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "object": "Icosphere.001"
+          }
         }
       ]
     },
@@ -87,7 +134,10 @@
           "instruction": "Press A to select everything, right-click and choose Shade Flat.",
           "why": "Flat shading shows each face as a single tone, which is what makes the low-poly style.",
           "tool": "Shade Flat",
-          "shortcuts": ["A", "Right Click"],
+          "shortcuts": [
+            "A",
+            "Right Click"
+          ],
           "mode": "OBJECT",
           "tip": ""
         },
@@ -96,7 +146,11 @@
           "instruction": "Look from the front (Numpad 1) and the side (Numpad 3), then orbit with the middle mouse button. Nudge clumps with G until the outline looks natural from every side.",
           "why": "A good silhouette matters more than detail, especially for low-poly models.",
           "tool": "Viewpoints",
-          "shortcuts": ["Numpad 1", "Numpad 3", "G"],
+          "shortcuts": [
+            "Numpad 1",
+            "Numpad 3",
+            "G"
+          ],
           "mode": "OBJECT",
           "tip": ""
         }

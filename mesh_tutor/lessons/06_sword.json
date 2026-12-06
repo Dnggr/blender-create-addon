@@ -1,6 +1,6 @@
 {
   "title": "Sword from a flat outline",
-  "summary": "A ready-made lesson that shows how a flat 2D shape becomes a 3D object. You will draw the blade as a flat outline from the front, give it thickness, then add the guard, grip and pommel.",
+  "summary": "Shows how a flat 2D shape becomes a 3D object. You will draw the blade as a flat outline from the front, give it thickness, then add the guard, grip and pommel.",
   "estimated_minutes": 25,
   "phases": [
     {
@@ -12,16 +12,23 @@
           "instruction": "Click the default cube and press X, then choose Delete.",
           "why": "Starting from an empty scene keeps only your sword in it.",
           "tool": "Delete",
-          "shortcuts": ["X"],
+          "shortcuts": [
+            "X"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "no_object": "Cube"
+          }
         },
         {
           "title": "Look from the front",
           "instruction": "Hover over the viewport and press Numpad 1 for the front view.",
           "why": "A 2D drawing is a front view. Matching your view to it is the first step in turning any flat picture into 3D.",
           "tool": "Front View",
-          "shortcuts": ["Numpad 1"],
+          "shortcuts": [
+            "Numpad 1"
+          ],
           "mode": "OBJECT",
           "tip": "No number pad? Use View > Viewpoint > Front, or turn on Emulate Numpad in Preferences > Input."
         },
@@ -30,16 +37,34 @@
           "instruction": "Press Shift+A and choose Mesh > Plane. Then press R, X, type 90 and press Enter so the plane stands up and faces you.",
           "why": "A plane is flat, like an outline in a drawing. Rotating it 90 degrees on X turns it to face the front view.",
           "tool": "Add > Mesh > Plane",
-          "shortcuts": ["Shift+A", "R", "X", "90", "Enter"],
+          "shortcuts": [
+            "Shift+A",
+            "R",
+            "X",
+            "90",
+            "Enter"
+          ],
           "mode": "OBJECT",
-          "tip": "New objects appear at the 3D cursor. If yours appears off-centre, press Shift+C first to put the cursor back in the middle."
+          "tip": "New objects appear at the 3D cursor. If yours appears off-centre, press Shift+C first to put the cursor back in the middle.",
+          "check": {
+            "object": "Plane"
+          }
         },
         {
           "title": "Shape the blade",
           "instruction": "Press S, X, type 0.12 and press Enter to make it narrow. Then press S, Z, type 1.5 and press Enter to make it tall.",
           "why": "Scaling on one axis at a time is how you match the width and height of a drawing.",
           "tool": "Scale",
-          "shortcuts": ["S", "X", "0.12", "Enter", "S", "Z", "1.5", "Enter"],
+          "shortcuts": [
+            "S",
+            "X",
+            "0.12",
+            "Enter",
+            "S",
+            "Z",
+            "1.5",
+            "Enter"
+          ],
           "mode": "OBJECT",
           "tip": ""
         },
@@ -48,7 +73,9 @@
           "instruction": "Press Ctrl+A and choose Rotation & Scale.",
           "why": "This makes the current size and angle the plane's real shape. Modifiers and edits behave unpredictably on objects that are still stretched or rotated.",
           "tool": "Apply Rotation & Scale",
-          "shortcuts": ["Ctrl+A"],
+          "shortcuts": [
+            "Ctrl+A"
+          ],
           "mode": "OBJECT",
           "tip": ""
         },
@@ -57,9 +84,17 @@
           "instruction": "Press Tab for Edit Mode and press 2 for edge select. Click the top edge, press M and choose At Center.",
           "why": "Merging the two top corners into one vertex turns the rectangle into a blade with a point. You are still only editing the flat outline.",
           "tool": "Merge > At Center",
-          "shortcuts": ["Tab", "2", "M"],
+          "shortcuts": [
+            "Tab",
+            "2",
+            "M"
+          ],
           "mode": "EDIT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "mode": "EDIT",
+            "select_mode": "EDGE"
+          }
         }
       ]
     },
@@ -72,9 +107,14 @@
           "instruction": "Press Tab to return to Object Mode. In the Properties editor open the Modifiers tab (the blue wrench), click Add Modifier and choose Generate > Solidify.",
           "why": "Solidify gives a flat shape thickness. It is the quickest way to take an outline into 3D.",
           "tool": "Solidify modifier",
-          "shortcuts": ["Tab"],
+          "shortcuts": [
+            "Tab"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "modifier": "SOLIDIFY"
+          }
         },
         {
           "title": "Set the thickness",
@@ -90,7 +130,10 @@
           "instruction": "Press Numpad 3 for the side view, then drag with the middle mouse button to orbit around the blade.",
           "why": "From the front, a flat shape and a solid one look the same. Always check depth from another view.",
           "tool": "Right View",
-          "shortcuts": ["Numpad 3", "Middle Mouse drag"],
+          "shortcuts": [
+            "Numpad 3",
+            "Middle Mouse drag"
+          ],
           "mode": "OBJECT",
           "tip": "No middle mouse button? Drag the axis gizmo at the top right of the viewport, or turn on Emulate 3 Button Mouse in Preferences > Input."
         }
@@ -105,34 +148,61 @@
           "instruction": "Press Shift+A and choose Mesh > Cube. Press S, 0.08, Enter, then S, X, 4, Enter. Press G, Z, -1.5, Enter to move it to the bottom of the blade.",
           "why": "Most props are several simple parts. Building from basic shapes is faster than modeling everything as one mesh.",
           "tool": "Add > Mesh > Cube",
-          "shortcuts": ["Shift+A", "S", "G", "Z"],
+          "shortcuts": [
+            "Shift+A",
+            "S",
+            "G",
+            "Z"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "object": "Cube"
+          }
         },
         {
           "title": "Add the grip",
           "instruction": "Press Shift+A, choose Mesh > Cylinder and set Vertices to 12 in the panel at the bottom left. Press S, 0.06, Enter, then S, Z, 6, Enter. Press G, Z, -1.95, Enter.",
           "why": "A cylinder is the natural shape for a handle. Twelve sides keep it round without extra geometry.",
           "tool": "Add > Mesh > Cylinder",
-          "shortcuts": ["Shift+A", "S", "G", "Z"],
+          "shortcuts": [
+            "Shift+A",
+            "S",
+            "G",
+            "Z"
+          ],
           "mode": "OBJECT",
-          "tip": "Set Vertices straight away: the settings panel disappears as soon as you do anything else."
+          "tip": "Set Vertices straight away: the settings panel disappears as soon as you do anything else.",
+          "check": {
+            "object": "Cylinder"
+          }
         },
         {
           "title": "Add the pommel",
           "instruction": "Press Shift+A and choose Mesh > UV Sphere. Press S, 0.1, Enter, then G, Z, -2.35, Enter.",
           "why": "The pommel caps the grip and balances the look of the sword.",
           "tool": "Add > Mesh > UV Sphere",
-          "shortcuts": ["Shift+A", "S", "G", "Z"],
+          "shortcuts": [
+            "Shift+A",
+            "S",
+            "G",
+            "Z"
+          ],
           "mode": "OBJECT",
-          "tip": ""
+          "tip": "",
+          "check": {
+            "object": "Sphere"
+          }
         },
         {
           "title": "Look at the whole sword",
           "instruction": "Press A to select every part, right-click and choose Shade Auto Smooth. Then orbit around to check each side.",
           "why": "Auto smooth rounds the grip and pommel while keeping the blade's edges sharp.",
           "tool": "Shade Auto Smooth",
-          "shortcuts": ["A", "Right Click"],
+          "shortcuts": [
+            "A",
+            "Right Click"
+          ],
           "mode": "OBJECT",
           "tip": ""
         }
